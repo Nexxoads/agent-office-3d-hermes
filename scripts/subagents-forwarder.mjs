@@ -12,8 +12,15 @@
  *
  *   ~/.hermes/cache/delegation/live/<delegation>/manifest.json + task-N.log
  *
- * and announces one office session per running task:
- *   SessionStart → Activity(tool) … ActivityEnd(tool) → SessionEnd
+ * Visibility rules:
+ *   - A delegation is announced the moment it is detected (it exists), even while
+ *     it is idle: the character sits in the office waiting.
+ *   - While the transcript grows, the current tool/process is updated (Activity).
+ *   - When the transcript goes quiet the character becomes idle (Done → available)
+ *     but stays visible.
+ *   - When the child really finishes (manifest status, `final | end status=` line
+ *     or the delegation dir disappearing) it stays visible as idle for at least
+ *     LINGER_MS and is only then removed (SessionEnd).
  *
  * Privacy: exactly the same rules as the gateway bridge. Only whitelisted fields
  * leave the machine (session id, agent name/role, model, source, tool token,
@@ -22,13 +29,15 @@
  * (e.g. "terminal"), the name is reduced to a short `You are 'X'` label.
  *
  * Optional env:
- *   HERMES_DELEGATION_DIR  (default ~/.hermes/cache/delegation/live)
- *   HERMES_SUBAGENTS_POLL_MS   poll interval, default 2500 (min 1000)
- *   HERMES_SUBAGENTS_IDLE_END_MS  end a session whose log stopped growing while
- *                              the manifest still says "running" (default 900000 = 15 min)
+ *   HERMES_DELEGATION_DIR        (default ~/.hermes/cache/delegation/live)
+ *   HERMES_SUBAGENTS_POLL_MS     poll interval, default 2500 (min 1000)
+ *   HERMES_SUBAGENTS_IDLE_MS     no new transcript lines for this long → idle
+ *                                (default 90000 = 90 s)
+ *   HERMES_SUBAGENTS_LINGER_MS   keep a finished subagent visible this long before
+ *                                removing it (default 60000 = 60 s, min 0)
  *   HERMES_SUBAGENTS_HEARTBEAT_MS re-announce the current tool so a long silent
- *                              stretch does not turn "working" into "unknown"
- *                              (default 180000 = 3 min)
+ *                                stretch does not turn "working" into "unknown"
+ *                                (default 180000 = 3 min)
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -48,7 +57,8 @@ if (IS_MAIN && (!OFFICE || !TOKEN)) {
 const LIVE_DIR =
   process.env.HERMES_DELEGATION_DIR || path.join(os.homedir(), '.hermes', 'cache', 'delegation', 'live');
 const POLL_MS = Math.max(1000, Number(process.env.HERMES_SUBAGENTS_POLL_MS) || 2500);
-const IDLE_END_MS = Math.max(60_000, Number(process.env.HERMES_SUBAGENTS_IDLE_END_MS) || 15 * 60_000);
+const IDLE_MS = Math.max(10_000, Number(process.env.HERMES_SUBAGENTS_IDLE_MS) || 90_000);
+const LINGER_MS = Math.max(0, Number(process.env.HERMES_SUBAGENTS_LINGER_MS) || 60_000);
 const HEARTBEAT_MS = Math.max(30_000, Number(process.env.HERMES_SUBAGENTS_HEARTBEAT_MS) || 3 * 60_000);
 const RESYNC_MS = 15_000;
 const MAX_READ_BYTES = 256 * 1024;
@@ -91,7 +101,12 @@ function category(raw) {
 /** Agent display name declared in a goal / kickoff context ("You are 'Berni'"). */
 export function extractAgentName(text) {
   if (typeof text !== 'string') return undefined;
-  const m = /You are\s+['"\u2018\u2019]([^'"\u2018\u2019\n]{1,40})['"\u2018\u2019]/.exec(text);
+  // Preferred form: an explicitly quoted label.
+  let m = /You are\s+['"\u2018\u2019]([^'"\u2018\u2019\n]{1,40})['"\u2018\u2019]/.exec(text);
+  if (!m) {
+    // Unquoted capitalized name right after "You are" (e.g. "You are Berni.").
+    m = /You are\s+([A-Z][A-Za-zÀ-ÿ0-9_-]{1,30})\s*(?=[.,;:!?]|\s|$)/.exec(text);
+  }
   if (!m) return undefined;
   const name = cleanString(m[1], 40);
   if (!name) return undefined;
@@ -121,9 +136,27 @@ export function isEndLine(line) {
   return /^end\s+status=/.test(parsed.rest.trim());
 }
 
+/** Display name for a session: never the raw `sa-…` session id. */
+export function displayName(goal, head, shortId) {
+  const fromGoal = extractAgentName(goal);
+  if (fromGoal) return fromGoal;
+  const fromHead = extractAgentName(head);
+  if (fromHead) return fromHead;
+  const short = cleanString(String(shortId ?? '').replace(/^sa-/, ''), 24);
+  return short ? `Subagent ${short}` : 'Subagent';
+}
+
 /* -------------------------------- state ---------------------------------- */
 
-/** @type {Map<string, {sessionId: string, name: string, model?: string, tool?: string, offset: number, size: number, lastGrowthAt: number, lastPostAt: number, announced: boolean, ended: boolean}>} */
+/**
+ * @type {Map<string, {
+ *   sessionId: string, dir: string, name: string, model?: string,
+ *   tool?: string, offset: number, size: number,
+ *   lastGrowthAt: number, lastLineAt: number, lastPostAt: number,
+ *   announced: boolean, announcedPoll: number, idle: boolean,
+ *   endingAt: number | null, ended: boolean, endReason?: string,
+ * }>}
+ */
 const sessions = new Map();
 let officeKnown = null;
 let lastResyncAt = 0;
@@ -173,6 +206,7 @@ async function announce(session) {
   if (session.tool) await post(basePayload(session, 'Activity', { tool_name: session.tool }));
   session.announced = true;
   session.announcedPoll = pollSeq;
+  session.idle = !session.tool;
   session.lastPostAt = Date.now();
 }
 
@@ -181,8 +215,20 @@ async function setTool(session, tool) {
   if (session.tool) await post(basePayload(session, 'ActivityEnd', { tool_name: session.tool }));
   session.tool = tool;
   if (tool) await post(basePayload(session, 'Activity', { tool_name: tool }));
+  session.idle = false;
   session.lastPostAt = Date.now();
-  log(`session ${session.sessionId} tool → ${tool}`);
+  log(`session ${session.sessionId} (${session.name}) tool → ${tool}`);
+}
+
+/** Working → idle: the character stays in the office, just not typing. */
+async function goIdle(session) {
+  if (session.idle) return;
+  if (session.tool) await post(basePayload(session, 'ActivityEnd', { tool_name: session.tool }));
+  await post(basePayload(session, 'Done'));
+  session.tool = undefined;
+  session.idle = true;
+  session.lastPostAt = Date.now();
+  log(`session ${session.sessionId} (${session.name}) idle`);
 }
 
 async function endSession(session, reason) {
@@ -192,6 +238,14 @@ async function endSession(session, reason) {
   await post(basePayload(session, 'SessionEnd', reason ? { reason } : {}));
   session.tool = undefined;
   log(`session ${session.sessionId} (${session.name}) ended${reason ? `: ${reason}` : ''}`);
+}
+
+/** Mark a session as finished: it lingers (visible, idle) before being removed. */
+async function markFinished(session, reason) {
+  if (session.endingAt !== null) return;
+  await goIdle(session);
+  session.endingAt = Date.now();
+  session.endReason = reason;
 }
 
 /* ------------------------------- scanning -------------------------------- */
@@ -251,16 +305,7 @@ async function readNewLines(session, file, size) {
   return lines;
 }
 
-function resolveName(goal, head, sessionId) {
-  return (
-    extractAgentName(goal) ||
-    extractAgentName(head) ||
-    cleanString(sessionId, 40) ||
-    sessionId
-  );
-}
-
-async function scanDir(dir, name, now, live) {
+async function scanDir(dir, name, now, seen) {
   const manifest = await readManifest(dir);
   const tasks = Array.isArray(manifest?.tasks) ? manifest.tasks : [];
   const files = new Set();
@@ -275,52 +320,57 @@ async function scanDir(dir, name, now, live) {
   if (files.size === 0) return;
 
   const model = cleanString(manifest?.model ?? tasks[0]?.model, 100);
-  const goal = typeof tasks[0]?.goal === 'string' ? tasks[0].goal : '';
+  const goals = tasks.map((t) => (typeof t?.goal === 'string' ? t.goal : '')).join('\n');
+  const short = name.replace(/^deleg_/, '');
 
   let index = 0;
   for (const file of [...files].sort()) {
     const full = path.join(dir, file);
     const taskIndex = Number(/^task-(\d+)\.log$/.exec(file)?.[1] ?? index);
     index += 1;
-    let stat;
-    try {
-      stat = await fsp.stat(full);
-    } catch {
-      continue;
-    }
-    const short = name.replace(/^deleg_/, '');
     const sessionId = taskIndex > 0 ? `sa-${short}-${taskIndex}` : `sa-${short}`;
     if (!RE_ID.test(sessionId)) continue;
+
+    // The log may not exist yet: the delegation is still announced.
+    const size = await fsp
+      .stat(full)
+      .then((s) => s.size)
+      .catch(() => 0);
 
     let session = sessions.get(sessionId);
     if (!session) {
       const head = await readHead(full);
       session = {
         sessionId,
-        name: resolveName(goal, head, sessionId),
+        dir: name,
+        name: displayName(goals, head, short),
         model,
         tool: undefined,
         offset: 0,
         size: 0,
         lastGrowthAt: now,
+        lastLineAt: now,
         lastPostAt: 0,
         announced: false,
         announcedPoll: -1,
+        idle: false,
+        endingAt: null,
         ended: false,
       };
       sessions.set(sessionId, session);
     }
+    seen.add(sessionId);
 
     const task = tasks.find((t) => t?.index === taskIndex) ?? tasks[taskIndex];
     const status = typeof task?.status === 'string' ? task.status : undefined;
     const manifestDone =
       status !== undefined && status !== 'running' ? status : manifest?.completed ? 'completed' : undefined;
 
-    const grew = stat.size !== session.size;
+    const grew = size !== session.size;
     if (grew) session.lastGrowthAt = now;
-    session.size = stat.size;
+    session.size = size;
 
-    const lines = await readNewLines(session, full, stat.size);
+    const lines = await readNewLines(session, full, size);
     let sawEnd = false;
     let tool;
     for (const line of lines) {
@@ -328,27 +378,28 @@ async function scanDir(dir, name, now, live) {
       const t = toolFromLine(line);
       if (t) tool = t;
     }
+    if (lines.length > 0) session.lastLineAt = now;
 
-    // A delegation whose manifest is still "running" but whose log went silent
-    // for a long time is treated as finished (crashed / killed child).
-    const idleTooLong = now - session.lastGrowthAt >= IDLE_END_MS;
-
-    if (manifestDone || sawEnd || idleTooLong) {
-      if (session.announced) await endSession(session, category(task?.exit_reason ?? manifestDone) ?? 'completed');
-      continue;
-    }
-
-    live.add(sessionId);
+    // Announce as soon as the delegation exists — even when it is already
+    // finished or idle, so the character is always visible.
     if (!session.announced) {
       session.tool = tool;
       await announce(session);
-      log(`session ${sessionId} announced as "${session.name}"${tool ? ` (tool: ${tool})` : ''}`);
+      log(`session ${sessionId} announced as "${session.name}"${tool ? ` (tool: ${tool})` : ' (idle)'}`);
+    } else if (tool) {
+      await setTool(session, tool);
+    }
+
+    if (manifestDone || sawEnd) {
+      await markFinished(session, category(task?.exit_reason ?? manifestDone) ?? 'completed');
       continue;
     }
-    if (tool) await setTool(session, tool);
 
-    // Keep a long silent stretch from decaying into "unknown".
-    if (now - session.lastPostAt >= HEARTBEAT_MS) {
+    // Still running: keep it active while the transcript grows, otherwise idle.
+    if (!session.idle && now - session.lastLineAt >= IDLE_MS) {
+      await goIdle(session);
+    } else if (!session.idle && now - session.lastPostAt >= HEARTBEAT_MS) {
+      // Keep a long silent stretch from decaying into "unknown".
       await post(basePayload(session, 'Activity', { tool_name: session.tool ?? 'thinking' }));
       session.lastPostAt = now;
     }
@@ -388,33 +439,34 @@ async function poll() {
       }
     }
 
-    const live = new Set();
+    const seen = new Set();
     for (const name of dirs) {
       if (stopped) return;
-      await scanDir(path.join(LIVE_DIR, name), name, now, live);
+      await scanDir(path.join(LIVE_DIR, name), name, now, seen);
     }
 
     for (const [id, session] of sessions) {
-      if (live.has(id)) {
+      // The delegation dir disappeared: the child is gone.
+      if (!seen.has(id)) {
+        await markFinished(session, session.endReason ?? 'completed');
+      } else if (
+        resynced &&
+        session.announced &&
+        !session.ended &&
+        session.announcedPoll < pollSeq &&
+        officeKnown !== null &&
+        !officeKnown.has(id)
+      ) {
         // The office lost it (restart): announce again instead of staying invisible.
-        // Only right after a fresh /api/state read, otherwise the snapshot taken
-        // before this session was announced would re-announce it on every poll.
-        if (
-          resynced &&
-          session.announced &&
-          session.announcedPoll < pollSeq &&
-          officeKnown !== null &&
-          !officeKnown.has(id)
-        ) {
-          await announce(session);
-          log(`session ${id} re-announced (office had lost it)`);
-        }
-        continue;
+        await announce(session);
+        log(`session ${id} re-announced (office had lost it)`);
       }
-      if (session.announced && !session.ended) {
-        await endSession(session, 'completed');
+
+      // A finished subagent lingers, visible and idle, before it is removed.
+      if (session.endingAt !== null && !session.ended && Date.now() - session.endingAt >= LINGER_MS) {
+        await endSession(session, session.endReason ?? 'completed');
       }
-      sessions.delete(id);
+      if (session.ended && !seen.has(id)) sessions.delete(id);
     }
   } catch (err) {
     log(`poll failed: ${err.message}`);
@@ -424,7 +476,7 @@ async function poll() {
 }
 
 if (IS_MAIN) {
-  log(`watching ${LIVE_DIR} → ${OFFICE} (poll ${POLL_MS}ms)`);
+  log(`watching ${LIVE_DIR} → ${OFFICE} (poll ${POLL_MS}ms, linger ${LINGER_MS}ms)`);
   poll();
   const timer = setInterval(poll, POLL_MS);
 

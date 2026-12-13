@@ -129,14 +129,15 @@ The gateway bridge only sees **gateway sessions**. Subagents spawned with
 ~/.hermes/cache/delegation/live/<delegation>/manifest.json + task-N.log
 ```
 
-polling every ~2.5 s, and announces **one office session per running task**:
+polling every ~2.5 s, and announces **one office session per delegation task**:
 
 | Transcript signal | Office event |
 | --- | --- |
-| delegation dir + manifest `status: running` | `SessionStart` (agent name from `You are 'X'` in the goal / kickoff context, role `subagent`, session id `sa-<delegation>`) |
-| new `tool | -> name(args)` line | `ActivityEnd` (previous tool) + `Activity` with the new tool token |
-| manifest `status != running`, a `final | end status=…` line, the dir disappearing, or 15 min without log growth | `ActivityEnd` + `SessionEnd` |
-| silent for 3 min while still running | heartbeat `Activity` so the character does not decay into `unknown` |
+| delegation dir detected (log may not even exist yet) | `SessionStart` — the character is visible immediately, `agent_name` = the subagent's name from `You are 'X'` in the goal / kickoff context (never the `sa-…` id), role `subagent`, session id `sa-<delegation>` |
+| new `tool \| -> name(args)` line | `ActivityEnd` (previous tool) + `Activity` with the new tool token — the process shown on the character is always the latest one |
+| transcript quiet for 90 s while still running | `ActivityEnd` + `Done` → the character stays **visible but idle** (sitting, waiting) |
+| manifest `status != running`, a `final \| end status=…` line, or the dir disappearing | idle, then `SessionEnd` **after a 60 s linger** — a finished subagent stays visible at least a minute before leaving |
+| silent for 3 min while still working | heartbeat `Activity` so the character does not decay into `unknown` |
 
 Run it (same style as the gateway forwarder, no extra dependencies):
 
@@ -157,4 +158,5 @@ re-validates everything (`agent_name` / `agent_role` must match a short, safe
 charset, everything else is dropped).
 
 Env overrides: `HERMES_DELEGATION_DIR`, `HERMES_SUBAGENTS_POLL_MS`,
-`HERMES_SUBAGENTS_IDLE_END_MS`, `HERMES_SUBAGENTS_HEARTBEAT_MS`.
+`HERMES_SUBAGENTS_IDLE_MS` (default 90 s), `HERMES_SUBAGENTS_LINGER_MS`
+(default 60 s), `HERMES_SUBAGENTS_HEARTBEAT_MS`.

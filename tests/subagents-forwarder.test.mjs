@@ -3,6 +3,7 @@
 // poller: the script only starts watching when it is the process entrypoint.
 import { describe, expect, it } from 'vitest';
 import {
+  displayName,
   extractAgentName,
   isEndLine,
   parseTranscriptLine,
@@ -15,6 +16,10 @@ describe('agent name extraction', () => {
     expect(extractAgentName('You are "Elisa". Do the thing')).toBe('Elisa');
   });
 
+  it('reads an unquoted capitalized "You are X" label', () => {
+    expect(extractAgentName('You are Berni. Build the watcher')).toBe('Berni');
+  });
+
   it('ignores unquoted or malformed declarations', () => {
     expect(extractAgentName('You are a helpful assistant')).toBeUndefined();
     expect(extractAgentName('no declaration here')).toBeUndefined();
@@ -25,6 +30,20 @@ describe('agent name extraction', () => {
   it('rejects names with unsafe characters and caps the length', () => {
     expect(extractAgentName("You are '<script>'")).toBeUndefined();
     expect(extractAgentName(`You are '${'x'.repeat(80)}'`)).toBeUndefined();
+  });
+});
+
+describe('display name', () => {
+  it('prefers the declared name from the goal, then the transcript head', () => {
+    expect(displayName("You are 'Berni'. Task", '', 'a7464940')).toBe('Berni');
+    expect(displayName('no name here', "context: You are 'Elisa'.", 'a7464940')).toBe('Elisa');
+  });
+
+  it('never falls back to the raw sa- session id', () => {
+    const name = displayName('nothing', '', 'a7464940');
+    expect(name).toBe('Subagent a7464940');
+    expect(name.startsWith('sa-')).toBe(false);
+    expect(displayName('', '', '')).toBe('Subagent');
   });
 });
 
