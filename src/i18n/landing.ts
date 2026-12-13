@@ -14,7 +14,7 @@ export const landingMessages: Messages = {
     'landing.copy.failedHint': 'Your browser blocked clipboard access. Select the text and press Ctrl+C (Cmd+C on macOS).',
 
     'landing.nav.label': 'Main',
-    'landing.nav.home': 'Agent Office 3D — back to top',
+    'landing.nav.home': 'Nexxoia Office 3D — back to top',
     'landing.nav.skip': 'Skip to content',
     'landing.nav.features': 'Features',
     'landing.nav.how': 'How it works',
@@ -22,14 +22,14 @@ export const landingMessages: Messages = {
     'landing.nav.claude': 'Claude Code',
     'landing.nav.faq': 'FAQ',
     'landing.nav.roadmap': 'Roadmap',
-    'landing.nav.github': 'Agent Office 3D on GitHub',
+    'landing.nav.github': 'Nexxoia Office 3D on GitHub',
     'landing.nav.openOffice': 'Open office',
     'landing.nav.openMenu': 'Open menu',
     'landing.nav.closeMenu': 'Close menu',
     'landing.nav.language': 'Language',
 
     'landing.hero.description':
-      'Watch your AI coding agents work as characters in a 3D office, in real time. Agent Office 3D listens to Claude Code hooks on your own machine and turns every session, subagent and tool call into something you can see at a glance.',
+      'Watch your AI coding agents work as characters in a 3D office, in real time. Nexxoia Office 3D listens to Claude Code hooks on your own machine and turns every session, subagent and tool call into something you can see at a glance.',
     'landing.hero.cta.demo': 'Try Live Demo',
     'landing.hero.cta.start': 'Get Started',
     'landing.hero.cta.github': 'View on GitHub',
@@ -38,7 +38,7 @@ export const landingMessages: Messages = {
     'landing.hero.terminal.label': 'Example: Claude Code hook events and the office state they produce',
     'landing.hero.terminal.caption':
       'Illustration: SessionStart makes an agent available; prompts and tools make it work; permission requests make it wait; Stop marks it done.',
-    'landing.hero.terminal.listening': 'agent office listening on',
+    'landing.hero.terminal.listening': 'nexxoia office listening on',
     'landing.hero.terminal.subagents': '3 new characters',
 
     'landing.preview.title': 'Interactive preview of the 3D office (simulated data)',
@@ -77,8 +77,8 @@ export const landingMessages: Messages = {
     'landing.features.camera.title': 'Camera, focus and follow',
     'landing.features.camera.body':
       'Orbit, zoom and pan the isometric office, click a character for details and recent activity, or follow it as it walks around.',
-    'landing.features.i18n.title': 'English and Portuguese',
-    'landing.features.i18n.body': 'The whole interface is available in English and Brazilian Portuguese, switchable at any time.',
+    'landing.features.i18n.title': 'Spanish, English and Portuguese',
+    'landing.features.i18n.body': 'The whole interface is available in Spanish, English and Brazilian Portuguese, switchable at any time.',
     'landing.features.open.title': 'Open source, built for adapters',
     'landing.features.open.body':
       'MIT licensed. A small adapter interface normalizes provider events, so Codex, OpenCode, Gemini CLI and OpenClaw can plug into the same office.',
@@ -149,15 +149,15 @@ export const landingMessages: Messages = {
     'landing.install.more.title': 'Useful commands',
     'landing.install.cmd.status': 'Where hooks are installed and whether the service is running.',
     'landing.install.cmd.install': 'Install hooks for one project only — replace the path (add --dry-run to preview).',
-    'landing.install.cmd.uninstallHooks': 'Remove only the Agent Office hooks, with backups.',
-    'landing.install.cmd.uninstall': 'Remove everything Agent Office installed (optional --purge-data).',
+    'landing.install.cmd.uninstallHooks': 'Remove only the Nexxoia Office hooks, with backups.',
+    'landing.install.cmd.uninstall': 'Remove everything Nexxoia Office installed (optional --purge-data).',
     'landing.install.cmd.simulate': 'Send clearly simulated events to a running service.',
     'landing.install.cmd.dev': 'Development mode with hot reload.',
 
     'landing.claude.kicker': 'claude code integration',
     'landing.claude.title': 'Built on official Claude Code hooks',
     'landing.claude.lead':
-      'No patching, no wrappers, no log scraping. Agent Office registers one async hook per lifecycle event and only reads what those events already expose.',
+      'No patching, no wrappers, no log scraping. Nexxoia Office registers one async hook per lifecycle event and only reads what those events already expose.',
     'landing.claude.installed.title': 'What gets installed',
     'landing.claude.installed.script': 'A single dependency-free hook script, copied to',
     'landing.claude.installed.entries':
@@ -173,7 +173,7 @@ export const landingMessages: Messages = {
     'landing.claude.scopes.skipFile': 'nothing is written',
     'landing.claude.uninstall.title': 'Uninstall',
     'landing.claude.uninstall.body':
-      'Removes only the hook entries that contain the Agent Office marker, backing up each file first. Add --purge-data to also delete ~/.agent-office-3d.',
+      'Removes only the hook entries that contain the Nexxoia Office marker, backing up each file first. Add --purge-data to also delete ~/.agent-office-3d.',
     'landing.claude.map.title': 'Event → state mapping',
     'landing.claude.map.caption': 'How Claude Code hook events map to character states',
     'landing.claude.map.event': 'Hook event',
@@ -217,7 +217,7 @@ export const landingMessages: Messages = {
     'landing.faq.title': 'Questions, answered',
     'landing.faq.cost.q': 'Does it cost anything or use AI tokens?',
     'landing.faq.cost.a':
-      'No. Agent Office 3D is free and open source, and it never calls any AI model — it only reads hook events. Your Claude Code usage is billed by Anthropic as usual, exactly the same with or without Agent Office.',
+      'No. Nexxoia Office 3D is free and open source, and it never calls any AI model — it only reads hook events. Your Claude Code usage is billed by Anthropic as usual, exactly the same with or without Nexxoia Office.',
     'landing.faq.privacy.q': 'Is my code or are my prompts sent anywhere?',
     'landing.faq.privacy.a':
       'No. The hook drops prompts, commands, tool arguments, file contents and responses before anything leaves the process, and the only destination is the service on 127.0.0.1. There is no telemetry, analytics or external request at runtime.',
@@ -238,7 +238,7 @@ export const landingMessages: Messages = {
       'Claude Code is supported today. The office is provider-agnostic: adapters for Codex, OpenCode, Gemini CLI and OpenClaw are on the roadmap, and contributions are welcome.',
     'landing.faq.uninstall.q': 'How do I uninstall it?',
     'landing.faq.uninstall.a':
-      'Run npm run uninstall. It removes only the Agent Office hook entries (backing up each settings file first) and the copied hook script; add --purge-data to also delete ~/.agent-office-3d. Then delete the cloned folder.',
+      'Run npm run uninstall. It removes only the Nexxoia Office hook entries (backing up each settings file first) and the copied hook script; add --purge-data to also delete ~/.agent-office-3d. Then delete the cloned folder.',
 
     'landing.roadmap.kicker': 'roadmap',
     'landing.roadmap.title': 'Where the office goes next',
@@ -254,7 +254,7 @@ export const landingMessages: Messages = {
     'landing.roadmap.item.states': 'Seven honest agent states',
     'landing.roadmap.item.demo': 'In-browser demo mode',
     'landing.roadmap.item.privacy': 'Local-first, token-protected service',
-    'landing.roadmap.item.i18n': 'English and Portuguese (BR)',
+    'landing.roadmap.item.i18n': 'Spanish, English and Portuguese (BR)',
     'landing.roadmap.item.codex': 'Codex adapter',
     'landing.roadmap.item.opencode': 'OpenCode adapter',
     'landing.roadmap.item.gemini': 'Gemini CLI adapter',
@@ -270,7 +270,7 @@ export const landingMessages: Messages = {
     'landing.credits.kicker': 'credits',
     'landing.credits.title': 'Created by Vitor Menoli',
     'landing.credits.body':
-      'Agent Office 3D started as a simple wish: to see at a glance what every AI agent is doing, without reading ten terminals. Thanks for trying it out.',
+      'Nexxoia Office 3D started as a simple wish: to see at a glance what every AI agent is doing, without reading ten terminals. Thanks for trying it out.',
     'landing.credits.contribute':
       'Contributions of every size are welcome — bug reports, adapters for other agents, translations, office props, docs. Come say hi in the community Discord.',
     'landing.credits.star': 'Star on GitHub',
@@ -288,7 +288,292 @@ export const landingMessages: Messages = {
     'landing.footer.mit': 'Released under the MIT License.',
     'landing.footer.pagesBuild': 'Hosted demo build — no backend, simulated data only.',
     'landing.footer.disclaimer':
-      'Agent Office 3D is an independent open source project. It is not affiliated with, endorsed by or sponsored by Anthropic. “Claude” and “Claude Code” are trademarks of Anthropic, PBC. All other trademarks belong to their respective owners.',
+      'Nexxoia Office 3D is an independent open source project. It is not affiliated with, endorsed by or sponsored by Anthropic. “Claude” and “Claude Code” are trademarks of Anthropic, PBC. All other trademarks belong to their respective owners.',
+  },
+
+  es: {
+    'landing.a11y.newTab': 'se abre en una pestaña nueva',
+
+    'landing.copy.action': 'Copiar',
+    'landing.copy.done': '¡Copiado!',
+    'landing.copy.failed': 'No se pudo copiar',
+    'landing.copy.failedHint': 'Tu navegador bloqueó el acceso al portapapeles. Selecciona el texto y pulsa Ctrl+C (Cmd+C en macOS).',
+
+    'landing.nav.label': 'Principal',
+    'landing.nav.home': 'Nexxoia Office 3D — volver arriba',
+    'landing.nav.skip': 'Ir al contenido',
+    'landing.nav.features': 'Funciones',
+    'landing.nav.how': 'Cómo funciona',
+    'landing.nav.install': 'Instalación',
+    'landing.nav.claude': 'Claude Code',
+    'landing.nav.faq': 'Preguntas',
+    'landing.nav.roadmap': 'Hoja de ruta',
+    'landing.nav.github': 'Nexxoia Office 3D en GitHub',
+    'landing.nav.openOffice': 'Abrir la oficina',
+    'landing.nav.openMenu': 'Abrir el menú',
+    'landing.nav.closeMenu': 'Cerrar el menú',
+    'landing.nav.language': 'Idioma',
+
+    'landing.hero.description':
+      'Mira a tus agentes de IA programando como personajes en una oficina 3D, en tiempo real. Nexxoia Office 3D escucha los hooks de Claude Code en tu propia máquina y convierte cada sesión, subagente y llamada a una herramienta en algo que puedes entender de un vistazo.',
+    'landing.hero.cta.demo': 'Probar la demo',
+    'landing.hero.cta.start': 'Cómo empezar',
+    'landing.hero.cta.github': 'Ver en GitHub',
+    'landing.hero.trust': 'Código abierto · MIT · Local-first · Sin telemetría',
+    'landing.hero.tagOss': 'código abierto',
+    'landing.hero.terminal.label': 'Ejemplo: eventos de hook de Claude Code y el estado que producen en la oficina',
+    'landing.hero.terminal.caption':
+      'Ilustración: SessionStart deja al agente disponible; las instrucciones y las herramientas lo ponen a trabajar; las solicitudes de permiso lo dejan esperando; Stop lo marca como finalizado.',
+    'landing.hero.terminal.listening': 'oficina de agentes escuchando en',
+    'landing.hero.terminal.subagents': '3 personajes nuevos',
+
+    'landing.preview.title': 'Vista previa interactiva de la oficina 3D (datos simulados)',
+    'landing.preview.loading': 'cargando la oficina 3D',
+    'landing.preview.load': 'Cargar la vista previa 3D',
+    'landing.preview.noWebgl':
+      'La vista previa 3D necesita WebGL, que parece estar desactivado o no disponible en este navegador. Activa la aceleración por hardware y recarga la página.',
+    'landing.preview.caption':
+      'Todo lo que ves en esta ventana está simulado en tu navegador: sin servidor y sin red. Los agentes simulados empiezan, trabajan, esperan tu aprobación y terminan, igual que las sesiones reales de Claude Code en el modo en vivo.',
+    'landing.preview.open': 'Abrir la demo completa',
+    'landing.preview.failed': 'No se pudo cargar la vista previa 3D. Recarga la página o abre la demo completa.',
+    'landing.preview.reload': 'Recargar la página',
+
+    'landing.features.kicker': 'funciones',
+    'landing.features.title': 'Todo lo que hacen tus agentes, de un vistazo',
+    'landing.features.lead':
+      'Una terminal va muy bien para un solo agente. Cuando tienes varias sesiones y subagentes a la vez, una sala llena de personajes te dice más en un segundo que diez registros desplazándose.',
+    'landing.features.realtime.title': 'Tiempo real a partir de hooks reales',
+    'landing.features.realtime.body':
+      'Impulsado por los eventos oficiales de los hooks de Claude Code —sesiones, instrucciones, llamadas a herramientas, solicitudes de permiso, subagentes— transmitidos por un WebSocket local.',
+    'landing.features.characters.title': 'Un personaje por agente y subagente',
+    'landing.features.characters.body':
+      'Cada sesión tiene su escritorio y su color. Los subagentes entran en la oficina vinculados a su agente principal, con el título de su tarea, y se van cuando terminan.',
+    'landing.features.states.title': 'Estados honestos',
+    'landing.features.states.body':
+      'Disponible, trabajando, esperando por ti, finalizado, error, desconectado y desconocido. Los errores solo provienen de fallos reales: el silencio nunca se muestra como un error.',
+    'landing.features.sessions.title': 'Muchas sesiones, muchos proyectos',
+    'landing.features.sessions.body':
+      'Ejecuta Claude Code en varias terminales y repositorios. Filtra la oficina por proyecto o por sesión y mira quién necesita tu atención primero.',
+    'landing.features.privacy.title': 'Privado y local-first',
+    'landing.features.privacy.body':
+      'Sin telemetría, sin nube y sin cuenta. Las instrucciones, los comandos, el contenido de los archivos y las respuestas nunca salen del hook. El servicio escucha solo en 127.0.0.1.',
+    'landing.features.demo.title': 'Modo demo en el navegador',
+    'landing.features.demo.body':
+      'Pruébalo todo sin instalar nada. La demo se ejecuta íntegramente en el navegador y siempre está identificada con claridad como datos simulados.',
+    'landing.features.camera.title': 'Cámara, enfoque y seguimiento',
+    'landing.features.camera.body':
+      'Gira, acerca y mueve la oficina isométrica, haz clic en un personaje para ver sus detalles y su actividad reciente, o síguelo mientras camina.',
+    'landing.features.i18n.title': 'Español, inglés y portugués',
+    'landing.features.i18n.body': 'Toda la interfaz está disponible en español, inglés y portugués de Brasil, y puedes cambiar de idioma en cualquier momento.',
+    'landing.features.open.title': 'Código abierto, pensado para adaptadores',
+    'landing.features.open.body':
+      'Licencia MIT. Una pequeña interfaz de adaptador normaliza los eventos de cada proveedor, para que Codex, OpenCode, Gemini CLI y OpenClaw puedan entrar en la misma oficina.',
+
+    'landing.how.kicker': 'cómo funciona',
+    'landing.how.title': 'De un evento de hook a un personaje en pantalla, todo en tu máquina',
+    'landing.how.lead': 'Cuatro piezas pequeñas, sin ninguna nube por medio. Cada una hace un único trabajo y rechaza lo que no entiende.',
+    'landing.how.diagramLabel': 'Flujo de datos: hooks de Claude Code, servicio local, WebSocket, oficina 3D',
+    'landing.how.hooks.where': 'claude code',
+    'landing.how.hooks.title': 'Hooks de Claude Code',
+    'landing.how.hooks.body':
+      'Un hook de comando asíncrono se ejecuta en cada evento del ciclo de vida, conserva solo los campos permitidos y envía un sobre mínimo con tu token local.',
+    'landing.how.service.where': 'servicio node',
+    'landing.how.service.title': 'Servicio local',
+    'landing.how.service.body':
+      'Un servicio Node.js en 127.0.0.1 comprueba el token, el Host y el Origin; después un adaptador normaliza el evento para el motor de estados.',
+    'landing.how.socket.where': 'websocket',
+    'landing.how.socket.title': 'Flujo por WebSocket',
+    'landing.how.socket.body':
+      'El motor calcula el estado de cada agente y envía instantáneas y cambios al navegador. Los clientes solo pueden hacer ping: nunca controlan nada.',
+    'landing.how.office.where': 'navegador',
+    'landing.how.office.title': 'Oficina 3D',
+    'landing.how.office.body':
+      'React Three Fiber dibuja la oficina: los personajes caminan hasta su escritorio, escriben, esperan, celebran y se van según llegan los eventos.',
+    'landing.how.note.loopback.title': 'solo loopback',
+    'landing.how.note.loopback.body':
+      'El servicio se vincula a 127.0.0.1 y rechaza las peticiones sin el token local aleatorio. Por defecto, nada es accesible desde tu red.',
+    'landing.how.note.engine.title': 'un motor, dos modos',
+    'landing.how.note.engine.body':
+      'La misma máquina de estados se ejecuta en el servicio (modo en vivo) y en tu navegador (modo demo), así que la demo se comporta exactamente como el uso real.',
+    'landing.how.note.async.title': 'nunca bloquea a claude code',
+    'landing.how.note.async.body':
+      'Los hooks son asíncronos, tienen un tiempo de espera corto, siempre terminan con código 0 y no imprimen nada. Si la oficina no está en marcha, no pasa nada.',
+    'landing.how.more': 'Componentes, modelo de seguridad y máquina de estados en',
+
+    'landing.install.kicker': 'instalación',
+    'landing.install.title': 'En marcha en pocos minutos',
+    'landing.install.lead':
+      'Clona el repositorio, ejecuta la configuración guiada y arranca la oficina. Los comandos son los mismos en PowerShell, Git Bash, macOS y Linux.',
+    'landing.install.step': 'Paso {n}',
+    'landing.install.asideLabel': 'Requisitos y notas',
+    'landing.install.clone.title': 'Consigue el código',
+    'landing.install.clone.body': 'Clona el repositorio e instala las dependencias.',
+    'landing.install.setup.title': 'Ejecuta la configuración guiada',
+    'landing.install.setup.body':
+      'Comprueba Node.js (>= 20.19), compila la aplicación, crea ~/.agent-office-3d/config.json con un token local aleatorio y pregunta dónde instalar los hooks de Claude Code. Tu archivo de configuración se copia como copia de seguridad antes de cualquier cambio.',
+    'landing.install.setup.scope.user': 'Todos los proyectos: tu configuración de usuario (~/.claude/settings.json).',
+    'landing.install.setup.scope.project': 'Un proyecto: <proyecto>/.claude/settings.local.json, solo para ti.',
+    'landing.install.setup.scope.skip': 'Omitir: instálalos más tarde con npm run hooks:install, o usa solo el modo demo.',
+    'landing.install.start.title': 'Arranca la oficina',
+    'landing.install.start.body': 'Inicia el servicio local en http://127.0.0.1:4317 (solo loopback) y abre la oficina en tu navegador.',
+    'landing.install.start.note': 'Deja esta terminal abierta mientras trabajas. Detenla con Ctrl+C: Claude Code sigue funcionando con normalidad sin ella.',
+    'landing.install.session.title': 'Abre una nueva sesión de Claude Code',
+    'landing.install.session.body':
+      'Abre una nueva sesión de Claude Code en otra terminal. Las sesiones que ya estaban abiertas conservan los hooks que cargaron al iniciarse, así que reinícialas para verlas en la oficina.',
+    'landing.install.req.title': 'Requisitos',
+    'landing.install.req.any': 'cualquier versión reciente',
+    'landing.install.req.liveOnly': 'modo en vivo',
+    'landing.install.req.browser': 'Navegador moderno',
+    'landing.install.win.title': 'Notas para Windows',
+    'landing.install.win.shells': 'Funciona en PowerShell, Windows Terminal y Git Bash. Los comandos son idénticos en todos ellos.',
+    'landing.install.win.policy': 'Si PowerShell dice "npm.ps1 cannot be loaded because running scripts is disabled", usa npm.cmd en su lugar, por ejemplo',
+    'landing.install.win.node':
+      'Claude Code ejecuta los hooks en su propio shell. Si los personajes nunca aparecen, comprueba que node esté en el PATH de ese shell (node --version en Git Bash).',
+    'landing.install.win.firewall':
+      'El servicio escucha solo en 127.0.0.1, así que no hace falta ninguna excepción en el firewall. Si Windows pregunta igualmente, puedes denegar el acceso a redes públicas con total seguridad.',
+    'landing.install.more.title': 'Comandos útiles',
+    'landing.install.cmd.status': 'Dónde están instalados los hooks y si el servicio está en marcha.',
+    'landing.install.cmd.install': 'Instala los hooks solo en un proyecto: cambia la ruta (añade --dry-run para previsualizar).',
+    'landing.install.cmd.uninstallHooks': 'Elimina solo los hooks de Nexxoia Office, con copias de seguridad.',
+    'landing.install.cmd.uninstall': 'Elimina todo lo que instaló Nexxoia Office (opcional --purge-data).',
+    'landing.install.cmd.simulate': 'Envía eventos claramente simulados a un servicio en marcha.',
+    'landing.install.cmd.dev': 'Modo de desarrollo con recarga en caliente.',
+
+    'landing.claude.kicker': 'integración con claude code',
+    'landing.claude.title': 'Construido sobre los hooks oficiales de Claude Code',
+    'landing.claude.lead':
+      'Sin parches, sin envoltorios y sin leer registros. Nexxoia Office registra un hook asíncrono por cada evento del ciclo de vida y solo lee lo que esos eventos ya exponen.',
+    'landing.claude.installed.title': 'Qué se instala',
+    'landing.claude.installed.script': 'Un único script de hook, sin dependencias, copiado en',
+    'landing.claude.installed.entries':
+      'Una entrada de hook asíncrono para cada uno de los 14 eventos en el archivo de configuración que elijas, marcada con "--agent-office-3d" para que la desinstalación elimine solo las nuestras. Tus otras configuraciones y hooks nunca se tocan.',
+    'landing.claude.installed.config': 'Una configuración local con el puerto y un token aleatorio:',
+    'landing.claude.installed.backups': 'Una copia de seguridad con fecha y hora de cada archivo de configuración antes de modificarlo, en ~/.agent-office-3d/backups/.',
+    'landing.claude.scopes.caption': 'Ámbitos de instalación de los hooks y el archivo que modifica cada uno',
+    'landing.claude.scopes.scope': 'Ámbito',
+    'landing.claude.scopes.file': 'Archivo',
+    'landing.claude.scopes.user': 'Todos los proyectos',
+    'landing.claude.scopes.project': 'Un proyecto',
+    'landing.claude.scopes.skip': 'Omitir',
+    'landing.claude.scopes.skipFile': 'no se escribe nada',
+    'landing.claude.uninstall.title': 'Desinstalar',
+    'landing.claude.uninstall.body':
+      'Elimina solo las entradas de hook que contienen la marca de Nexxoia Office, haciendo una copia de seguridad de cada archivo antes. Añade --purge-data para borrar también ~/.agent-office-3d.',
+    'landing.claude.map.title': 'Evento → estado',
+    'landing.claude.map.caption': 'Cómo se traducen los eventos de hook de Claude Code en estados de los personajes',
+    'landing.claude.map.event': 'Evento de hook',
+    'landing.claude.map.state': 'Estado',
+    'landing.claude.map.effect': 'Lo que ves',
+    'landing.claude.map.noEvents': 'sin eventos',
+    'landing.claude.map.sessionStart': 'Un personaje llega y ocupa un escritorio libre.',
+    'landing.claude.map.working': 'Escribiendo en su escritorio; se muestra el nombre de la herramienta actual.',
+    'landing.claude.map.subagentStart': 'Entra un personaje nuevo, vinculado a su agente principal, con el título de su tarea.',
+    'landing.claude.map.waiting': 'Solicitud de permiso o pregunta: el agente te necesita.',
+    'landing.claude.map.stop': 'Una pequeña celebración y vuelve a estar disponible. Los subagentes que terminan salen de la oficina.',
+    'landing.claude.map.toolFailure': 'Un aviso rojo breve de "la herramienta falló"; el agente sigue trabajando.',
+    'landing.claude.map.stopFailure': 'Fallo real de la API (límite de uso, autenticación, facturación, error del servidor).',
+    'landing.claude.map.sessionEnd': 'La sesión y sus subagentes se van.',
+    'landing.claude.map.unknown': 'Un agente trabajando sin eventos durante 5 minutos. Nunca se muestra como error.',
+    'landing.claude.privacy.sentTitle': 'Exactamente lo que se envía (a tu propia máquina)',
+    'landing.claude.privacy.sentBody':
+      'El hook conserva solo estos campos, valida cada uno y descarta todo lo demás. El servicio los vuelve a validar.',
+    'landing.claude.privacy.detailNote':
+      'tool_detail solo existe para la herramienta Agent/Task: la descripción del subagente (máximo 100 caracteres) y su tipo. Los nombres de archivo nunca se envían, salvo que actives "shareFileNames": true, y en ese caso solo el nombre base.',
+    'landing.claude.privacy.neverTitle': 'Nunca se envía',
+    'landing.claude.privacy.never.prompts': 'Tus instrucciones',
+    'landing.claude.privacy.never.toolInputs': 'Entradas de las herramientas: comandos, contenido de archivos, ediciones, patrones de búsqueda, URLs',
+    'landing.claude.privacy.never.outputs': 'Salidas de las herramientas y respuestas',
+    'landing.claude.privacy.never.messages': 'Mensajes del asistente y de las notificaciones',
+    'landing.claude.privacy.never.transcripts': 'Rutas de las transcripciones',
+    'landing.claude.privacy.never.errors': 'Mensajes de error en bruto (solo una categoría general)',
+    'landing.claude.privacy.transport':
+      'Todo va a http://127.0.0.1 con un token local aleatorio. No hay telemetría y no se envía nada a internet.',
+    'landing.claude.limits.title': 'Limitaciones, con honestidad',
+    'landing.claude.limits.thinking': 'No existe un hook de "pensando": los razonamientos largos sin herramientas se muestran como trabajando.',
+    'landing.claude.limits.killed':
+      'Cerrar la terminal o pulsar Ctrl+C puede omitir SessionEnd; esas sesiones pasan a desconocidas tras la inactividad y se limpian más adelante.',
+    'landing.claude.limits.ordering': 'Los hooks asíncronos se ejecutan en paralelo, así que los eventos casi simultáneos pueden llegar ligeramente desordenados.',
+    'landing.claude.limits.titles': 'Cuando varios subagentes del mismo tipo empiezan a la vez, dos títulos de tarea pueden intercambiarse ocasionalmente.',
+    'landing.claude.limits.newSession': 'Los hooks se cargan al iniciar la sesión: instalar o desinstalar solo afecta a las sesiones nuevas.',
+    'landing.claude.limits.node': 'El hook necesita node en el PATH del shell que Claude Code usa para los hooks.',
+    'landing.claude.docs': 'Leer la guía completa de integración',
+
+    'landing.faq.kicker': 'preguntas frecuentes',
+    'landing.faq.title': 'Preguntas, respondidas',
+    'landing.faq.cost.q': '¿Cuesta algo o consume tokens de IA?',
+    'landing.faq.cost.a':
+      'No. Nexxoia Office 3D es gratuito y de código abierto, y nunca llama a ningún modelo de IA: solo lee eventos de hooks. El uso que haces de Claude Code te lo factura Anthropic como siempre, exactamente igual con o sin Nexxoia Office.',
+    'landing.faq.privacy.q': '¿Se envía mi código o mis instrucciones a alguna parte?',
+    'landing.faq.privacy.a':
+      'No. El hook descarta las instrucciones, los comandos, los argumentos de las herramientas, el contenido de los archivos y las respuestas antes de que nada salga del proceso, y el único destino es el servicio en 127.0.0.1. No hay telemetría, análisis ni peticiones externas en tiempo de ejecución.',
+    'landing.faq.performance.q': '¿Ralentiza a Claude Code?',
+    'landing.faq.performance.a':
+      'No. Los hooks se registran como asíncronos, así que Claude Code nunca espera por ellos. El hook tiene tiempos de espera cortos, siempre termina con código 0 y no imprime nada. Si la oficina no está en marcha, simplemente no hace nada.',
+    'landing.faq.windows.q': '¿Funciona en Windows?',
+    'landing.faq.windows.a':
+      'Sí: Windows es una plataforma de primer nivel. Funciona con PowerShell y Git Bash como shell de los hooks, y también en macOS y Linux. El instalador escribe las rutas con barras normales y comillas para que el mismo comando funcione en cualquier shell.',
+    'landing.faq.unknown.q': '¿Por qué un agente aparece como "desconocido"?',
+    'landing.faq.unknown.a':
+      'Desconocido significa "información insuficiente", no "roto". Aparece cuando un agente que estaba trabajando lleva 5 minutos sin enviar eventos: por ejemplo, un razonamiento largo o una terminal cerrada sin SessionEnd. El siguiente evento lo devuelve a la vida.',
+    'landing.faq.demo.q': '¿Qué diferencia hay entre el modo demo y el modo en vivo?',
+    'landing.faq.demo.a':
+      'El modo en vivo muestra tus sesiones reales de Claude Code a través del servicio local. El modo demo ejecuta un simulador íntegramente en tu navegador y siempre está etiquetado como "MODO DEMO — DATOS SIMULADOS". El sitio web alojado solo ofrece el modo demo.',
+    'landing.faq.providers.q': '¿Funciona con Codex, Gemini CLI u otros agentes?',
+    'landing.faq.providers.a':
+      'Hoy en día se admite Claude Code. La oficina no depende del proveedor: los adaptadores para Codex, OpenCode, Gemini CLI y OpenClaw están en la hoja de ruta, y las contribuciones son bienvenidas.',
+    'landing.faq.uninstall.q': '¿Cómo lo desinstalo?',
+    'landing.faq.uninstall.a':
+      'Ejecuta npm run uninstall. Elimina solo las entradas de hook de Nexxoia Office (haciendo una copia de seguridad de cada archivo de configuración antes) y el script de hook copiado; añade --purge-data para borrar también ~/.agent-office-3d. Después, borra la carpeta clonada.',
+
+    'landing.roadmap.kicker': 'hoja de ruta',
+    'landing.roadmap.title': 'Hacia dónde va la oficina',
+    'landing.roadmap.lead': 'La v0.1 se centra en hacer que Claude Code funcione muy bien. Los próximos pasos abren la oficina a más agentes y a más formas de mirar su trabajo.',
+    'landing.roadmap.now.tag': 'v0.1 · ahora',
+    'landing.roadmap.now.title': 'Disponible hoy',
+    'landing.roadmap.next.tag': 'siguiente',
+    'landing.roadmap.next.title': 'Más agentes',
+    'landing.roadmap.later.tag': 'más adelante',
+    'landing.roadmap.later.title': 'Más oficina',
+    'landing.roadmap.item.claude': 'Adaptador de Claude Code con subagentes',
+    'landing.roadmap.item.office': 'Oficina 3D isométrica con 10 escritorios y zona de descanso',
+    'landing.roadmap.item.states': 'Siete estados honestos de agente',
+    'landing.roadmap.item.demo': 'Modo demo en el navegador',
+    'landing.roadmap.item.privacy': 'Servicio local-first protegido con token',
+    'landing.roadmap.item.i18n': 'Español, inglés y portugués (BR)',
+    'landing.roadmap.item.codex': 'Adaptador para Codex',
+    'landing.roadmap.item.opencode': 'Adaptador para OpenCode',
+    'landing.roadmap.item.gemini': 'Adaptador para Gemini CLI',
+    'landing.roadmap.item.openclaw': 'Adaptador para OpenClaw',
+    'landing.roadmap.item.layouts': 'Diseños de oficina personalizados',
+    'landing.roadmap.item.characters': 'Personalización de personajes',
+    'landing.roadmap.item.replay': 'Repetición y línea de tiempo de las sesiones',
+    'landing.roadmap.item.notifications': 'Notificaciones opcionales cuando un agente te espera',
+    'landing.roadmap.item.stats': 'Estadísticas de actividad por sesión',
+    'landing.roadmap.requestAdapter': 'Pedir un adaptador',
+    'landing.roadmap.suggest': 'Sugerir una función',
+
+    'landing.credits.kicker': 'créditos',
+    'landing.credits.title': 'Creado por Vitor Menoli',
+    'landing.credits.body':
+      'Nexxoia Office 3D nació de un deseo sencillo: ver de un vistazo qué está haciendo cada agente de IA, sin leer diez terminales. Gracias por probarlo.',
+    'landing.credits.contribute':
+      'Las contribuciones de cualquier tamaño son bienvenidas: informes de errores, adaptadores para otros agentes, traducciones, objetos para la oficina y documentación. Ven a saludar al Discord de la comunidad.',
+    'landing.credits.star': 'Dar una estrella en GitHub',
+    'landing.credits.contributing': 'Cómo contribuir',
+    'landing.credits.site': 'Sitio web',
+    'landing.credits.discord': 'Discord de la comunidad',
+
+    'landing.footer.navLabel': 'Enlaces del proyecto',
+    'landing.footer.license': 'Licencia MIT',
+    'landing.footer.privacy': 'Privacidad',
+    'landing.footer.security': 'Seguridad',
+    'landing.footer.attributions': 'Atribuciones',
+    'landing.footer.changelog': 'Historial de cambios',
+    'landing.footer.madeBy': 'Creado por',
+    'landing.footer.mit': 'Distribuido bajo la Licencia MIT.',
+    'landing.footer.pagesBuild': 'Versión alojada de demostración: sin backend, solo datos simulados.',
+    'landing.footer.disclaimer':
+      'Nexxoia Office 3D es un proyecto independiente de código abierto. No está afiliado, respaldado ni patrocinado por Anthropic. "Claude" y "Claude Code" son marcas registradas de Anthropic, PBC. Las demás marcas pertenecen a sus respectivos propietarios.',
   },
 
   'pt-BR': {
@@ -300,7 +585,7 @@ export const landingMessages: Messages = {
     'landing.copy.failedHint': 'O navegador bloqueou a área de transferência. Selecione o texto e pressione Ctrl+C (Cmd+C no macOS).',
 
     'landing.nav.label': 'Principal',
-    'landing.nav.home': 'Agent Office 3D — voltar ao topo',
+    'landing.nav.home': 'Nexxoia Office 3D — voltar ao topo',
     'landing.nav.skip': 'Pular para o conteúdo',
     'landing.nav.features': 'Recursos',
     'landing.nav.how': 'Como funciona',
@@ -308,14 +593,14 @@ export const landingMessages: Messages = {
     'landing.nav.claude': 'Claude Code',
     'landing.nav.faq': 'Perguntas',
     'landing.nav.roadmap': 'Roadmap',
-    'landing.nav.github': 'Agent Office 3D no GitHub',
+    'landing.nav.github': 'Nexxoia Office 3D no GitHub',
     'landing.nav.openOffice': 'Abrir escritório',
     'landing.nav.openMenu': 'Abrir menu',
     'landing.nav.closeMenu': 'Fechar menu',
     'landing.nav.language': 'Idioma',
 
     'landing.hero.description':
-      'Veja seus agentes de IA de programação trabalhando como personagens em um escritório 3D, em tempo real. O Agent Office 3D escuta os hooks do Claude Code na sua própria máquina e transforma cada sessão, subagente e chamada de ferramenta em algo que você entende com um olhar.',
+      'Veja seus agentes de IA de programação trabalhando como personagens em um escritório 3D, em tempo real. O Nexxoia Office 3D escuta os hooks do Claude Code na sua própria máquina e transforma cada sessão, subagente e chamada de ferramenta em algo que você entende com um olhar.',
     'landing.hero.cta.demo': 'Experimentar a demo',
     'landing.hero.cta.start': 'Começar',
     'landing.hero.cta.github': 'Ver no GitHub',
@@ -324,7 +609,7 @@ export const landingMessages: Messages = {
     'landing.hero.terminal.label': 'Exemplo: eventos de hook do Claude Code e o estado que eles geram no escritório',
     'landing.hero.terminal.caption':
       'Ilustração: SessionStart deixa o agente disponível; prompts e ferramentas o colocam para trabalhar; pedidos de permissão o deixam aguardando; Stop marca como finalizado.',
-    'landing.hero.terminal.listening': 'agent office ouvindo em',
+    'landing.hero.terminal.listening': 'nexxoia office ouvindo em',
     'landing.hero.terminal.subagents': '3 novos personagens',
 
     'landing.preview.title': 'Prévia interativa do escritório 3D (dados simulados)',
@@ -363,8 +648,8 @@ export const landingMessages: Messages = {
     'landing.features.camera.title': 'Câmera, foco e seguir',
     'landing.features.camera.body':
       'Gire, aproxime e mova o escritório isométrico, clique em um personagem para ver detalhes e atividade recente, ou siga-o enquanto ele anda.',
-    'landing.features.i18n.title': 'Inglês e português',
-    'landing.features.i18n.body': 'Toda a interface está disponível em inglês e português do Brasil, e você pode trocar a qualquer momento.',
+    'landing.features.i18n.title': 'Espanhol, inglês e português',
+    'landing.features.i18n.body': 'Toda a interface está disponível em espanhol, inglês e português do Brasil, e você pode trocar a qualquer momento.',
     'landing.features.open.title': 'Código aberto, pronto para adaptadores',
     'landing.features.open.body':
       'Licença MIT. Uma interface de adaptador pequena normaliza os eventos de cada provedor, para que Codex, OpenCode, Gemini CLI e OpenClaw possam entrar no mesmo escritório.',
@@ -435,15 +720,15 @@ export const landingMessages: Messages = {
     'landing.install.more.title': 'Comandos úteis',
     'landing.install.cmd.status': 'Onde os hooks estão instalados e se o serviço está rodando.',
     'landing.install.cmd.install': 'Instala os hooks em um único projeto — troque o caminho (adicione --dry-run para pré-visualizar).',
-    'landing.install.cmd.uninstallHooks': 'Remove apenas os hooks do Agent Office, com backups.',
-    'landing.install.cmd.uninstall': 'Remove tudo o que o Agent Office instalou (opcional --purge-data).',
+    'landing.install.cmd.uninstallHooks': 'Remove apenas os hooks do Nexxoia Office, com backups.',
+    'landing.install.cmd.uninstall': 'Remove tudo o que o Nexxoia Office instalou (opcional --purge-data).',
     'landing.install.cmd.simulate': 'Envia eventos claramente simulados para um serviço em execução.',
     'landing.install.cmd.dev': 'Modo de desenvolvimento com hot reload.',
 
     'landing.claude.kicker': 'integração com claude code',
     'landing.claude.title': 'Construído sobre os hooks oficiais do Claude Code',
     'landing.claude.lead':
-      'Sem patches, sem wrappers, sem ler logs. O Agent Office registra um hook assíncrono por evento do ciclo de vida e só lê o que esses eventos já expõem.',
+      'Sem patches, sem wrappers, sem ler logs. O Nexxoia Office registra um hook assíncrono por evento do ciclo de vida e só lê o que esses eventos já expõem.',
     'landing.claude.installed.title': 'O que é instalado',
     'landing.claude.installed.script': 'Um único script de hook, sem dependências, copiado para',
     'landing.claude.installed.entries':
@@ -459,7 +744,7 @@ export const landingMessages: Messages = {
     'landing.claude.scopes.skipFile': 'nada é gravado',
     'landing.claude.uninstall.title': 'Desinstalar',
     'landing.claude.uninstall.body':
-      'Remove apenas as entradas de hook que contêm a marca do Agent Office, fazendo backup de cada arquivo antes. Adicione --purge-data para apagar também ~/.agent-office-3d.',
+      'Remove apenas as entradas de hook que contêm a marca do Nexxoia Office, fazendo backup de cada arquivo antes. Adicione --purge-data para apagar também ~/.agent-office-3d.',
     'landing.claude.map.title': 'Evento → estado',
     'landing.claude.map.caption': 'Como os eventos de hook do Claude Code viram estados dos personagens',
     'landing.claude.map.event': 'Evento de hook',
@@ -503,7 +788,7 @@ export const landingMessages: Messages = {
     'landing.faq.title': 'Perguntas respondidas',
     'landing.faq.cost.q': 'Custa alguma coisa ou consome tokens de IA?',
     'landing.faq.cost.a':
-      'Não. O Agent Office 3D é gratuito e de código aberto, e nunca chama nenhum modelo de IA — ele só lê eventos de hooks. O uso do Claude Code é cobrado pela Anthropic normalmente, exatamente igual com ou sem o Agent Office.',
+      'Não. O Nexxoia Office 3D é gratuito e de código aberto, e nunca chama nenhum modelo de IA — ele só lê eventos de hooks. O uso do Claude Code é cobrado pela Anthropic normalmente, exatamente igual com ou sem o Nexxoia Office.',
     'landing.faq.privacy.q': 'Meu código ou meus prompts são enviados para algum lugar?',
     'landing.faq.privacy.a':
       'Não. O hook descarta prompts, comandos, argumentos de ferramentas, conteúdo de arquivos e respostas antes de qualquer coisa sair do processo, e o único destino é o serviço em 127.0.0.1. Não há telemetria, analytics nem requisições externas em tempo de execução.',
@@ -524,7 +809,7 @@ export const landingMessages: Messages = {
       'Hoje o Claude Code é suportado. O escritório não depende de provedor: adaptadores para Codex, OpenCode, Gemini CLI e OpenClaw estão no roadmap, e contribuições são bem-vindas.',
     'landing.faq.uninstall.q': 'Como desinstalo?',
     'landing.faq.uninstall.a':
-      'Rode npm run uninstall. Ele remove apenas as entradas de hook do Agent Office (fazendo backup de cada arquivo de configurações antes) e o script de hook copiado; adicione --purge-data para apagar também ~/.agent-office-3d. Depois, apague a pasta clonada.',
+      'Rode npm run uninstall. Ele remove apenas as entradas de hook do Nexxoia Office (fazendo backup de cada arquivo de configurações antes) e o script de hook copiado; adicione --purge-data para apagar também ~/.agent-office-3d. Depois, apague a pasta clonada.',
 
     'landing.roadmap.kicker': 'roadmap',
     'landing.roadmap.title': 'Os próximos passos do escritório',
@@ -541,7 +826,7 @@ export const landingMessages: Messages = {
     'landing.roadmap.item.states': 'Sete estados honestos de agente',
     'landing.roadmap.item.demo': 'Modo demonstração no navegador',
     'landing.roadmap.item.privacy': 'Serviço local-first protegido por token',
-    'landing.roadmap.item.i18n': 'Inglês e português (BR)',
+    'landing.roadmap.item.i18n': 'Espanhol, inglês e português (BR)',
     'landing.roadmap.item.codex': 'Adaptador para Codex',
     'landing.roadmap.item.opencode': 'Adaptador para OpenCode',
     'landing.roadmap.item.gemini': 'Adaptador para Gemini CLI',
@@ -557,7 +842,7 @@ export const landingMessages: Messages = {
     'landing.credits.kicker': 'créditos',
     'landing.credits.title': 'Criado por Vitor Menoli',
     'landing.credits.body':
-      'O Agent Office 3D nasceu de uma vontade simples: ver num relance o que cada agente de IA está fazendo, sem ler dez terminais. Obrigado por experimentar.',
+      'O Nexxoia Office 3D nasceu de uma vontade simples: ver num relance o que cada agente de IA está fazendo, sem ler dez terminais. Obrigado por experimentar.',
     'landing.credits.contribute':
       'Contribuições de qualquer tamanho são bem-vindas — relatos de bugs, adaptadores para outros agentes, traduções, objetos para o escritório, documentação. Venha dar um oi no Discord da comunidade.',
     'landing.credits.star': 'Dar uma estrela no GitHub',
@@ -575,6 +860,6 @@ export const landingMessages: Messages = {
     'landing.footer.mit': 'Distribuído sob a Licença MIT.',
     'landing.footer.pagesBuild': 'Versão hospedada de demonstração — sem backend, apenas dados simulados.',
     'landing.footer.disclaimer':
-      'O Agent Office 3D é um projeto independente de código aberto. Não é afiliado, endossado nem patrocinado pela Anthropic. “Claude” e “Claude Code” são marcas registradas da Anthropic, PBC. As demais marcas pertencem aos seus respectivos donos.',
+      'O Nexxoia Office 3D é um projeto independente de código aberto. Não é afiliado, endossado nem patrocinado pela Anthropic. “Claude” e “Claude Code” são marcas registradas da Anthropic, PBC. As demais marcas pertencem aos seus respectivos donos.',
   },
 };

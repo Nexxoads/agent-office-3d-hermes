@@ -118,6 +118,22 @@ export function DetailPanel({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
+      {/* Current process / tool — the most important live signal, so it sits above the detail list. */}
+      <section aria-label={t('app.detail.process')} className="border-b border-ink-700 px-4 py-3">
+        <p className="font-mono text-[10px] tracking-wide text-ink-400 uppercase">{t('app.detail.process')}</p>
+        {agent.currentTool ? (
+          <p className="mt-1 flex items-center gap-2">
+            <span className="size-2 shrink-0 animate-pulse rounded-full bg-state-working" aria-hidden="true" />
+            <code className="truncate font-mono text-sm font-semibold text-state-working" title={agent.currentTool}>
+              {agent.currentTool}
+            </code>
+          </p>
+        ) : (
+          <p className="mt-1 text-sm text-ink-400">{agent.currentTask ?? t('app.detail.noProcess')}</p>
+        )}
+        {agent.currentTool && agent.currentTask && <p className="mt-1 truncate text-xs text-ink-300">{agent.currentTask}</p>}
+      </section>
+
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
           <Field label={t('app.detail.state')}>
@@ -164,6 +180,20 @@ export function DetailPanel({ onClose }: { onClose: () => void }) {
               {agent.projectName ?? t('app.agents.unknownProject')}
             </span>
           </Field>
+
+          {agent.sessionTitle && (
+            <Field label={t('app.detail.sessionTitle')}>
+              <span className="block break-words text-ink-100" title={agent.sessionTitle}>
+                {agent.sessionTitle}
+              </span>
+            </Field>
+          )}
+
+          {agent.source && (
+            <Field label={t('app.detail.source')}>
+              <code className="font-mono text-xs text-ink-200">{agent.source}</code>
+            </Field>
+          )}
 
           <Field label={t('app.detail.session')}>
             <span className="flex items-center gap-2">

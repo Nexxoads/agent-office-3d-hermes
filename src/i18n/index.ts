@@ -17,10 +17,12 @@ const sources: Messages[] = [commonMessages, appMessages, landingMessages];
 
 export const messages: Messages = {
   en: Object.assign({}, ...sources.map((s) => s.en)),
+  es: Object.assign({}, ...sources.map((s) => s.es)),
   'pt-BR': Object.assign({}, ...sources.map((s) => s['pt-BR'])),
 };
 
 export const LOCALES: { id: Locale; label: string }[] = [
+  { id: 'es', label: 'Español' },
   { id: 'en', label: 'English' },
   { id: 'pt-BR', label: 'Português (BR)' },
 ];

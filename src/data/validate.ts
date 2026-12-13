@@ -98,6 +98,8 @@ export function sanitizeAgent(raw: unknown): AgentSnapshot | null {
     projectName: str(raw.projectName),
     projectPath: str(raw.projectPath),
     model: str(raw.model),
+    sessionTitle: str(raw.sessionTitle),
+    source: str(raw.source),
     createdAt,
     lastEventAt: num(raw.lastEventAt) ?? createdAt,
     toolCount: num(raw.toolCount) ?? 0,

@@ -32,6 +32,7 @@ export function LanguageToggle({ className }: { className?: string }) {
   const locale = useOfficeStore((s) => s.settings.locale);
   const updateSettings = useOfficeStore((s) => s.updateSettings);
   const options: { id: Locale; label: string; name: string }[] = [
+    { id: 'es', label: 'ES', name: 'Español' },
     { id: 'en', label: 'EN', name: 'English' },
     { id: 'pt-BR', label: 'PT-BR', name: 'Português (Brasil)' },
   ];
@@ -128,7 +129,7 @@ export function Nav() {
           aria-label={t('landing.nav.home')}
         >
           <Logo size={26} />
-          <span className="font-semibold tracking-tight text-ink-100">Agent Office 3D</span>
+          <span className="font-semibold tracking-tight text-ink-100">{t('brand.name')}</span>
         </a>
 
         <ul className="ml-6 hidden items-center gap-1 lg:flex">

@@ -121,6 +121,7 @@ export function SettingsPopover({ onClose }: { onClose: () => void }) {
             value={settings.locale}
             onChange={(locale) => update({ locale })}
             options={[
+              { value: 'es', label: 'ES', title: 'Español' },
               { value: 'en', label: 'EN', title: 'English' },
               { value: 'pt-BR', label: 'PT-BR', title: 'Português (BR)' },
             ]}

@@ -94,6 +94,8 @@ export interface NormalizedEvent {
   sessionTitle?: string;
   /** Model name if the provider exposes it (display only). */
   model?: string;
+  /** Where the session comes from (Hermes: gateway session source, e.g. "cli", "telegram"). Display only. */
+  source?: string;
   /** Optional display name override (demo mode / future adapters). Real Claude Code events leave it empty. */
   agentName?: string;
   /** Optional role override (demo mode / future adapters). */
@@ -150,6 +152,10 @@ export interface AgentSnapshot {
   projectName?: string;
   projectPath?: string;
   model?: string;
+  /** Session title reported by the provider (Hermes: gateway session title). */
+  sessionTitle?: string;
+  /** Session source/origin reported by the provider (Hermes: e.g. "cli", "telegram"). */
+  source?: string;
   createdAt: number;
   lastEventAt: number;
   toolCount: number;

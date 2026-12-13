@@ -105,6 +105,7 @@ export function TopBar({ mode, sidebarOpen, onToggleSidebar, openMenu, setOpenMe
           value={locale}
           onChange={(l) => updateSettings({ locale: l })}
           options={[
+            { value: 'es', label: 'ES', title: 'Español' },
             { value: 'en', label: 'EN', title: 'English' },
             { value: 'pt-BR', label: 'PT-BR', title: 'Português (BR)' },
           ]}

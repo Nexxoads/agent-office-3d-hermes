@@ -110,6 +110,8 @@ export function normalizeHermes(body: unknown, receivedAt: number): NormalizedEv
     if (model) ev.model = model;
     const title = cleanString(p.session_title, 80);
     if (title) ev.sessionTitle = title;
+    const sessionSource = matching(p.source, RE_CATEGORY);
+    if (sessionSource) ev.source = sessionSource;
 
     if (kind === 'tool.start' || kind === 'tool.end') {
       // A synthetic tool-use id equal to the tool token: lets the bridge end

@@ -1,6 +1,6 @@
 /**
  * i18n coverage: every translation key referenced by the UI source (app shell, landing page,
- * 3D office) must exist in BOTH English and Brazilian Portuguese, and the dictionaries must
+ * 3D office) must exist in Spanish, English and Brazilian Portuguese, and the dictionaries must
  * expose the exact same key sets. A missing key would otherwise silently fall back to English
  * (or, worse, render the raw key).
  */
@@ -17,8 +17,9 @@ const sources = import.meta.glob(['/src/app/**/*.{ts,tsx}', '/src/landing/**/*.{
 }) as Record<string, string>;
 
 const en = messages.en;
+const es = messages.es;
 const pt = messages['pt-BR'];
-const allKeys = new Set([...Object.keys(en), ...Object.keys(pt)]);
+const allKeys = new Set([...Object.keys(en), ...Object.keys(es), ...Object.keys(pt)]);
 /** First dotted segment of every known key ("app", "landing", "state", ...). */
 const namespaces = new Set([...allKeys].map((k) => k.split('.')[0]));
 
@@ -65,16 +66,22 @@ describe('i18n dictionaries', () => {
   ];
 
   for (const [name, dict] of dictionaries) {
-    it(`${name}: en and pt-BR have the same key set and placeholders`, () => {
+    it(`${name}: en, es and pt-BR have the same key set and placeholders`, () => {
       const enKeys = Object.keys(dict.en).sort();
+      const esKeys = Object.keys(dict.es).sort();
       const ptKeys = Object.keys(dict['pt-BR']).sort();
       expect(enKeys.filter((k) => !(k in dict['pt-BR'])), 'missing in pt-BR').toEqual([]);
       expect(ptKeys.filter((k) => !(k in dict.en)), 'missing in en').toEqual([]);
-      for (const k of enKeys) expect(placeholders(dict['pt-BR'][k]), k).toEqual(placeholders(dict.en[k]));
+      expect(enKeys.filter((k) => !(k in dict.es)), 'missing in es').toEqual([]);
+      expect(esKeys.filter((k) => !(k in dict.en)), 'missing in en (from es)').toEqual([]);
+      for (const k of enKeys) {
+        expect(placeholders(dict['pt-BR'][k]), k).toEqual(placeholders(dict.en[k]));
+        expect(placeholders(dict.es[k]), k).toEqual(placeholders(dict.en[k]));
+      }
     });
 
     it(`${name}: no empty translations`, () => {
-      for (const locale of ['en', 'pt-BR'] as const) {
+      for (const locale of ['en', 'es', 'pt-BR'] as const) {
         for (const [k, v] of Object.entries(dict[locale])) expect(v.trim().length, `${locale} ${k}`).toBeGreaterThan(0);
       }
     });
@@ -82,6 +89,7 @@ describe('i18n dictionaries', () => {
 
   it('merged dictionaries have identical key sets', () => {
     expect(Object.keys(pt).sort()).toEqual(Object.keys(en).sort());
+    expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort());
   });
 });
 
@@ -98,22 +106,24 @@ describe('i18n keys used in source files', () => {
     expect(code.flatMap(keyLikeLiterals).length).toBeGreaterThan(100);
   });
 
-  it('every literal t()/translate() key exists in en and pt-BR', () => {
+  it('every literal t()/translate() key exists in en, es and pt-BR', () => {
     const missing: string[] = [];
     for (const [file, code] of Object.entries(sources)) {
       for (const key of literalCalls(code)) {
         if (!(key in en)) missing.push(`en: ${key} (${file})`);
+        if (!(key in es)) missing.push(`es: ${key} (${file})`);
         if (!(key in pt)) missing.push(`pt-BR: ${key} (${file})`);
       }
     }
     expect(missing).toEqual([]);
   });
 
-  it('every key-shaped string literal of a known namespace exists in en and pt-BR', () => {
+  it('every key-shaped string literal of a known namespace exists in en, es and pt-BR', () => {
     const missing: string[] = [];
     for (const [file, code] of Object.entries(sources)) {
       for (const key of keyLikeLiterals(code)) {
         if (!(key in en)) missing.push(`en: ${key} (${file})`);
+        if (!(key in es)) missing.push(`es: ${key} (${file})`);
         if (!(key in pt)) missing.push(`pt-BR: ${key} (${file})`);
       }
     }
@@ -125,6 +135,7 @@ describe('i18n keys used in source files', () => {
     for (const [file, code] of Object.entries(sources)) {
       for (const { source, re } of templateCalls(code)) {
         if (!Object.keys(en).some((k) => re.test(k))) unresolved.push(`en: ${source} (${file})`);
+        if (!Object.keys(es).some((k) => re.test(k))) unresolved.push(`es: ${source} (${file})`);
         if (!Object.keys(pt).some((k) => re.test(k))) unresolved.push(`pt-BR: ${source} (${file})`);
       }
     }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { AgentState } from '../../shared/protocol.ts';
 import { goToOffice } from '../Router.tsx';
-import { useT } from '../i18n/index.ts';
+import { useLocale, useT } from '../i18n/index.ts';
 import { usePrefersReducedMotion } from './hooks.ts';
 import { IconArrowRight, IconGitHub, IconPlay } from './icons.tsx';
 import { REPO_URL } from './links.ts';
@@ -87,6 +87,7 @@ function HeroTerminal() {
 
 export function Hero() {
   const t = useT();
+  const locale = useLocale();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="ao-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -98,9 +99,9 @@ export function Hero() {
             <Tag tone="muted">claude code</Tag>
           </div>
           <h1 id="hero-title" className="mt-6 text-5xl leading-[1.02] font-semibold tracking-tight text-ink-100 sm:text-6xl lg:text-7xl">
-            Agent Office <span className="text-brand">3D</span>
+            Nexxoia Office <span className="text-brand">3D</span>
           </h1>
-          <p lang="en" className="mt-5 font-mono text-lg text-ink-200 sm:text-xl">
+          <p lang={locale} className="mt-5 font-mono text-lg text-ink-200 sm:text-xl">
             {t('brand.slogan')}
           </p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-ink-300 sm:text-lg">{t('landing.hero.description')}</p>

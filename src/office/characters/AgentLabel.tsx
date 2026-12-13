@@ -60,7 +60,8 @@ export function AgentLabel({ agent, sim, selected, hovered, y }: Props) {
 
   const expanded = selected || hovered;
   const showState = expanded || LOUD_STATES.has(agent.state);
-  const showTool = expanded && agent.state === 'working' && !!agent.currentTool;
+  // The current tool/process is always visible while the agent is working (process badge above the character).
+  const showTool = agent.state === 'working' && !!agent.currentTool;
   const name = agent.name.length > 22 ? `${agent.name.slice(0, 21)}…` : agent.name;
   const stateText = t(`state.${agent.state}`);
 
@@ -128,7 +129,11 @@ export function AgentLabel({ agent, sim, selected, hovered, y }: Props) {
               ) : (
                 <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATE_DOT[agent.state]}`} title={stateText} />
               )}
-              {showTool && <span className="max-w-30 truncate font-mono text-[10px] text-ink-300">{agent.currentTool}</span>}
+              {showTool && (
+                <span className="max-w-30 truncate rounded-full bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-state-working" title={agent.currentTool}>
+                  {agent.currentTool}
+                </span>
+              )}
             </button>
             <span className="-mt-px h-1.5 w-px bg-white/25" />
           </div>

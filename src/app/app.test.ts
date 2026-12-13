@@ -6,7 +6,7 @@ import { activityText, formatAgo, formatClock, formatElapsed, labelFor, reasonLa
 import { activityMatches, filterOptions, groupAgents } from './grouping.ts';
 import { shortcutFor } from './useKeyboardShortcuts.ts';
 
-type Locale = 'en' | 'pt-BR';
+type Locale = 'en' | 'es' | 'pt-BR';
 const dict = (l: Locale) => ({ ...commonMessages[l], ...appMessages[l] });
 const makeT =
   (l: Locale): TFn =>
@@ -16,6 +16,7 @@ const makeT =
   };
 const lookup: Lookup = (key) => dict('en')[key];
 const tEn = makeT('en');
+const tEs = makeT('es');
 const tPt = makeT('pt-BR');
 
 const KINDS: NormalizedEventKind[] = [
@@ -27,11 +28,16 @@ const KINDS: NormalizedEventKind[] = [
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('i18n (app dictionary)', () => {
-  it('has the same keys and placeholders in en and pt-BR', () => {
+  it('has the same keys and placeholders in en, es and pt-BR', () => {
     const en = appMessages.en;
+    const es = appMessages.es;
     const pt = appMessages['pt-BR'];
     expect(Object.keys(pt).sort()).toEqual(Object.keys(en).sort());
-    for (const k of Object.keys(en)) expect(placeholders(pt[k]), k).toEqual(placeholders(en[k]));
+    expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort());
+    for (const k of Object.keys(en)) {
+      expect(placeholders(pt[k]), k).toEqual(placeholders(en[k]));
+      expect(placeholders(es[k]), k).toEqual(placeholders(en[k]));
+    }
   });
 
   it('has an activity template for every NormalizedEventKind', () => {
@@ -63,6 +69,7 @@ describe('activityText', () => {
   it('renders templates with tool params', () => {
     expect(activityText(tEn, lookup, { kind: 'tool.start', messageKey: 'activity.tool.start', params: { tool: 'Read' } })).toBe('Using Read');
     expect(activityText(tPt, lookup, { kind: 'tool.start', messageKey: 'activity.tool.start', params: { tool: 'Read' } })).toBe('Usando Read');
+    expect(activityText(tEs, lookup, { kind: 'tool.start', messageKey: 'activity.tool.start', params: { tool: 'Read' } })).toBe('Usando Read');
   });
 
   it('appends optional detail / type / reason without leaking placeholders', () => {
@@ -83,6 +90,8 @@ describe('activityText', () => {
     for (const kind of KINDS) {
       const text = activityText(tPt, lookup, { kind, messageKey: `activity.${kind}` });
       expect(text, kind).not.toMatch(/\{\w+\}/);
+      const esText = activityText(tEs, lookup, { kind, messageKey: `activity.${kind}` });
+      expect(esText, kind).not.toMatch(/\{\w+\}/);
     }
   });
 

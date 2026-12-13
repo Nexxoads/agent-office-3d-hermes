@@ -199,6 +199,8 @@ export class OfficeEngine {
     if (e.projectPath && !main.projectPath) main.projectPath = e.projectPath;
     if (e.projectName && !main.projectName) main.projectName = e.projectName;
     if (e.model && target === main) main.model = e.model;
+    if (e.sessionTitle) main.sessionTitle = e.sessionTitle;
+    if (e.source) main.source = e.source;
     if (target !== main) {
       main.lastEventAt = Math.max(main.lastEventAt, ts);
       // A running subagent means its parent is mid-turn. A SubagentStop is not
@@ -605,6 +607,8 @@ export class OfficeEngine {
       projectName,
       projectPath: e.projectPath,
       model: e.model,
+      sessionTitle: e.sessionTitle,
+      source: e.source,
       createdAt: e.ts,
       lastEventAt: e.ts,
       toolCount: 0,

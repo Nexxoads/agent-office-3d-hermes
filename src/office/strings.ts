@@ -11,6 +11,15 @@ const STRINGS = {
     retry: 'Reload 3D view',
     canvasLabel: '3D office with your agents',
   },
+  es: {
+    noWebglTitle: 'Vista 3D no disponible',
+    noWebglBody: 'Tu navegador o dispositivo no admite WebGL, así que no se puede mostrar la oficina 3D. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari con la aceleración por hardware activada.',
+    crashTitle: 'La oficina 3D tuvo un problema',
+    crashBody: 'Algo salió mal al dibujar la escena. Tus agentes siguen siendo monitorizados.',
+    contextLostBody: 'Se perdió el contexto gráfico (es posible que la GPU se haya reiniciado).',
+    retry: 'Recargar la vista 3D',
+    canvasLabel: 'Oficina 3D con tus agentes',
+  },
   'pt-BR': {
     noWebglTitle: 'Visualização 3D indisponível',
     noWebglBody: 'Seu navegador ou dispositivo não suporta WebGL, então o escritório 3D não pode ser exibido. Tente uma versão recente do Chrome, Edge, Firefox ou Safari com aceleração de hardware ativada.',

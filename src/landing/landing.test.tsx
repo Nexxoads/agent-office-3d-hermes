@@ -14,23 +14,28 @@ const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1
 
 describe('landing messages', () => {
   const en = landingMessages.en;
+  const es = landingMessages.es;
   const pt = landingMessages['pt-BR'];
 
-  it('has the same keys in English and Portuguese', () => {
+  it('has the same keys in English, Spanish and Portuguese', () => {
     expect(Object.keys(pt).sort()).toEqual(Object.keys(en).sort());
+    expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort());
   });
 
   it('has non-empty strings with matching placeholders', () => {
     for (const key of Object.keys(en)) {
       expect(en[key].trim(), key).not.toBe('');
       expect(pt[key].trim(), key).not.toBe('');
+      expect(es[key].trim(), key).not.toBe('');
       expect(placeholders(pt[key]), key).toEqual(placeholders(en[key]));
+      expect(placeholders(es[key]), key).toEqual(placeholders(en[key]));
     }
   });
 
-  it('only defines landing.* keys and keeps the slogan in English in both locales', () => {
+  it('only defines landing.* keys and keeps the slogan localized per locale', () => {
     for (const key of Object.keys(en)) expect(key.startsWith('landing.'), key).toBe(true);
     expect(commonMessages['pt-BR']['brand.slogan']).toBe('Your AI agents. Your virtual office.');
+    expect(commonMessages.es['brand.slogan']).toBe('Tus agentes de IA. Tu oficina virtual.');
   });
 });
 
@@ -91,7 +96,7 @@ describe('<Landing />', () => {
     for (const id of ['preview', 'features', 'how-it-works', 'install', 'claude-code', 'faq', 'roadmap', 'credits']) {
       expect(document.getElementById(id), id).not.toBeNull();
     }
-    expect(container.querySelector('h1')?.textContent).toContain('Agent Office');
+    expect(container.querySelector('h1')?.textContent).toContain('Nexxoia Office');
     // Nav anchors point at real sections.
     const hrefs = [...container.querySelectorAll('nav a[href^="#"]')].map((a) => a.getAttribute('href')!);
     for (const href of hrefs.filter((h) => h !== '#/' && h !== '#main')) {
@@ -103,13 +108,26 @@ describe('<Landing />', () => {
     expect(document.getElementById('preview')?.textContent).toContain('DEMO MODE — SIMULATED DATA');
   });
 
-  it('has no untranslated keys in either language', async () => {
+  it('has no untranslated keys in any language', async () => {
     expect(container.innerHTML).not.toMatch(/landing\.[a-z]/);
     await act(async () => useOfficeStore.getState().updateSettings({ locale: 'pt-BR' }));
     expect(container.innerHTML).not.toMatch(/landing\.[a-z]/);
     expect(container.textContent).toContain('MODO DEMONSTRAÇÃO — DADOS SIMULADOS');
     expect(container.textContent).toContain('Your AI agents. Your virtual office.');
     expect(document.documentElement.lang).toBe('pt-BR');
+    await act(async () => useOfficeStore.getState().updateSettings({ locale: 'es' }));
+    expect(container.innerHTML).not.toMatch(/landing\.[a-z]/);
+    expect(container.textContent).toContain('MODO DEMO — DATOS SIMULADOS');
+    expect(container.textContent).toContain('Tus agentes de IA. Tu oficina virtual.');
+    expect(document.documentElement.lang).toBe('es');
+  });
+
+  it('offers Spanish in the language toggle', async () => {
+    const es = container.querySelector<HTMLButtonElement>('button[lang="es"]');
+    expect(es).not.toBeNull();
+    await act(async () => es!.click());
+    expect(useOfficeStore.getState().settings.locale).toBe('es');
+    expect(container.textContent).toContain('Probar la demo');
   });
 
   it('switches language from the nav toggle', async () => {

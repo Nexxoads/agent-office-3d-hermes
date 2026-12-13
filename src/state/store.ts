@@ -10,7 +10,7 @@ import type { ActivityEntry, AgentSnapshot, OfficeSnapshot, ProviderId } from '.
 export type DataMode = 'live' | 'demo';
 export type ConnectionStatus = 'idle' | 'connecting' | 'open' | 'reconnecting' | 'offline';
 export type Quality = 'low' | 'medium' | 'high';
-export type Locale = 'en' | 'pt-BR';
+export type Locale = 'en' | 'es' | 'pt-BR';
 
 export interface ConnectionInfo {
   mode: DataMode;
@@ -92,14 +92,23 @@ export interface OfficeStore {
 }
 
 const MAX_ACTIVITY = 300;
-const SETTINGS_KEY = 'agent-office-3d:settings:v1';
+const SETTINGS_KEY = 'nexxoia-office-3d:settings:v2';
+
+/** Spanish is the product default; English is the fallback for unknown languages. */
+export const DEFAULT_LOCALE: Locale = 'es';
 
 function detectLocale(): Locale {
   try {
-    const lang = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase();
-    return lang.startsWith('pt') ? 'pt-BR' : 'en';
+    const langs = navigator.languages?.length ? navigator.languages : [navigator.language ?? 'es'];
+    for (const raw of langs) {
+      const lang = String(raw ?? '').toLowerCase();
+      if (lang.startsWith('es')) return 'es';
+      if (lang.startsWith('pt')) return 'pt-BR';
+      if (lang.startsWith('en')) return 'en';
+    }
+    return DEFAULT_LOCALE;
   } catch {
-    return 'en';
+    return DEFAULT_LOCALE;
   }
 }
 
@@ -120,7 +129,7 @@ export const DEFAULT_SETTINGS: Settings = {
   animationSpeed: 1,
   showLabels: true,
   autoRotate: false,
-  locale: 'en',
+  locale: DEFAULT_LOCALE,
   sidebarOpen: true,
 };
 
@@ -136,7 +145,7 @@ function loadSettings(): Settings {
 }
 
 const QUALITIES: readonly Quality[] = ['low', 'medium', 'high'];
-const LOCALES: readonly Locale[] = ['en', 'pt-BR'];
+const LOCALES: readonly Locale[] = ['en', 'es', 'pt-BR'];
 
 /** Accept only well-typed values from storage; anything else falls back to the defaults. */
 export function sanitizeSettings(raw: unknown, base: Settings): Settings {
