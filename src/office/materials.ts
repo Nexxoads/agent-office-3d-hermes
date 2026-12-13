@@ -53,19 +53,47 @@ export function finishMaterial(f: Finish): THREE.Material {
       m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.86, metalness: 0 });
       break;
     case 'satin':
-      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.55, metalness: 0.02 });
+      // Premium upgrade: a physical material with a light clearcoat reads as lacquered wood.
+      m = new THREE.MeshPhysicalMaterial({
+        color: '#ffffff',
+        roughness: 0.5,
+        metalness: 0.02,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.35,
+      });
       break;
     case 'gloss':
-      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.28, metalness: 0.05 });
+      // High clearcoat + low clearcoat roughness: mirrors of polished surfaces.
+      m = new THREE.MeshPhysicalMaterial({
+        color: '#ffffff',
+        roughness: 0.22,
+        metalness: 0.05,
+        clearcoat: 1,
+        clearcoatRoughness: 0.12,
+      });
       break;
     case 'ceramic':
-      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35, metalness: 0 });
+      m = new THREE.MeshPhysicalMaterial({
+        color: '#ffffff',
+        roughness: 0.3,
+        metalness: 0,
+        clearcoat: 1,
+        clearcoatRoughness: 0.06,
+      });
       break;
     case 'metal':
-      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35, metalness: 0.75 });
+      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.32, metalness: 0.85 });
       break;
     case 'fabric':
-      m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.97, metalness: 0 });
+      // Sheen gives fabrics a soft velvet rim under light.
+      m = new THREE.MeshPhysicalMaterial({
+        color: '#ffffff',
+        roughness: 0.95,
+        metalness: 0,
+        sheen: 0.55,
+        sheenRoughness: 0.6,
+        sheenColor: new THREE.Color('#fff6ea'),
+      });
       break;
     case 'foliage':
       m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, metalness: 0, flatShading: true });

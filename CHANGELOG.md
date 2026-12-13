@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Hermes fork)
+
+- **Hermes Agent integration**: a `hermes` provider adapter
+  (`server/adapters/hermes/`) plus a server-side gateway bridge
+  (`server/hermes/bridge.ts`) that subscribes to the Hermes gateway
+  (`hermes gateway tickets --serve` single-use tickets) and shows every Hermes
+  session as a live character. Graceful fallback to Claude Code hooks and demo
+  mode. See `docs/integrations/hermes.md`.
+- **Premium visual pass**: physical materials (clearcoat gloss/ceramic, sheen
+  fabric), animated sun shimmer, cool sky-bounce rim light, extra warm accent
+  lights, richer environment lightformers, volumetric window light shafts with
+  drifting dust motes (`src/office/effects/LightShafts.tsx`), subtle cinematic
+  depth of field on high quality, glowing "working" aura on characters,
+  glassmorphism top bar.
+- **Deployment**: `Dockerfile`, `docker-compose.yml` with Dokploy/Traefik
+  labels, `AGENT_OFFICE_TOKEN` / `OFFICE_ALLOWED_HOSTS` env support, HTTPS
+  origin acceptance behind TLS terminators, `scripts/hermes-forwarder.mjs`
+  for remote deployments watching a local gateway.
+
+
 ## [0.1.0] — 2026-12-05
 
 First public release.

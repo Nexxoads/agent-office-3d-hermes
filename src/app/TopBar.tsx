@@ -41,7 +41,7 @@ export function TopBar({ mode, sidebarOpen, onToggleSidebar, openMenu, setOpenMe
   };
 
   return (
-    <header className="relative z-50 flex h-14 shrink-0 items-center gap-2 border-b border-ink-700 bg-ink-950 px-2 sm:gap-3 sm:px-3">
+    <header className="relative z-50 flex h-14 shrink-0 items-center gap-2 border-b border-white/10 bg-ink-950/80 px-2 backdrop-blur-md sm:gap-3 sm:px-3">
       <IconButton
         label={sidebarOpen ? t('app.sidebar.hide') : t('app.sidebar.show')}
         shortcut="["

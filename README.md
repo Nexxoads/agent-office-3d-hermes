@@ -9,6 +9,14 @@
 Watch your AI coding agents work as characters in a 3D office, in real time —
 driven by real Claude Code hook events, entirely on your own machine.
 
+> **Hermes fork** (NexxoIA): this fork adds a **Hermes Agent** source (all your
+> Hermes gateway sessions appear live, see
+> [docs/integrations/hermes.md](docs/integrations/hermes.md)), a premium visual
+> pass (clearcoat/sheen physical materials, animated sun shimmer, volumetric
+> window light shafts with drifting dust motes, cinematic depth of field,
+> glowing "working" auras on characters, glassy UI chrome) and Docker/Dokploy
+> deployment support. Upstream project by Vitor Menoli (MIT).
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-77DD77.svg)](LICENSE)
 [![Node >= 20.19](https://img.shields.io/badge/node-%3E%3D20.19-77DD77?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![CI](https://github.com/vitormenoli/agent-office-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/vitormenoli/agent-office-3d/actions/workflows/ci.yml)

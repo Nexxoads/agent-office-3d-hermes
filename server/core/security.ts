@@ -128,7 +128,13 @@ export function isAllowedOrigin(
   if (origin === undefined) return true;
   const o = origin.trim().toLowerCase();
   if (allowedOrigins(port, { devMode: opts.devMode }).has(o)) return true;
-  if (opts.allowRemote && opts.hostHeader && o === `http://${opts.hostHeader.trim().toLowerCase()}`) return true;
+  if (opts.allowRemote && opts.hostHeader) {
+    const h = opts.hostHeader.trim().toLowerCase();
+    // Behind TLS terminators (Traefik, Cloudflare) the browser origin is https://
+    // even though this server speaks plain HTTP; both schemes are accepted and
+    // the Host header itself has already passed isAllowedHost.
+    if (o === `http://${h}` || o === `https://${h}`) return true;
+  }
   return false;
 }
 

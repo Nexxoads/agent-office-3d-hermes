@@ -10,6 +10,7 @@ import path from 'node:path';
 import { configPath, ensureConfig, effectivePort } from '../scripts/lib/paths.mjs';
 import { portBusyMessage, probeAgentOffice } from '../scripts/lib/preflight.mjs';
 import { defaultStaticDir, startServer, type RunningServer } from './app.ts';
+import { hermesBridgeConfigFromEnv, startHermesBridge, type HermesBridge } from './hermes/bridge.ts';
 import { isLoopbackBindHost, normalizeAllowedHost } from './core/security.ts';
 import { SERVER_VERSION } from './version.ts';
 
@@ -200,6 +201,20 @@ async function main(): Promise<void> {
 
   if (!opts.quiet) console.log(banner(running, opts, uiBuilt));
 
+  // Optional Hermes gateway bridge: feed Hermes sessions into the office.
+  let bridge: HermesBridge | null = null;
+  const bridgeCfg = hermesBridgeConfigFromEnv();
+  if (bridgeCfg) {
+    bridge = startHermesBridge({
+      ...bridgeCfg,
+      gatewayUrl: bridgeCfg.gatewayUrl,
+      officeUrl: bridgeCfg.officeUrl ?? `http://127.0.0.1:${running.port}`,
+      officeToken: bridgeCfg.officeToken ?? cfg.token,
+      log: (m) => console.log(`  ${m}`),
+    });
+    if (!opts.quiet) console.log('  Hermes bridge: enabled (watching the Hermes gateway for sessions).');
+  }
+
   let stopping = false;
   const shutdown = (signal: string) => {
     if (stopping) {
@@ -207,6 +222,7 @@ async function main(): Promise<void> {
     }
     stopping = true;
     if (!opts.quiet) console.log(`\n  ${signal} received — stopping Agent Office 3D...`);
+    bridge?.stop();
     const force = setTimeout(() => process.exit(0), 3000);
     force.unref();
     running.close().then(

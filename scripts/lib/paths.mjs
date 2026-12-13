@@ -67,11 +67,17 @@ export function readConfig() {
 export function ensureConfig() {
   const existing = readConfig();
   if (existing) return existing;
+  // $AGENT_OFFICE_TOKEN lets deployments (Docker, Dokploy...) pin the ingest
+  // token instead of relying on the generated per-install secret.
+  const envToken = process.env.AGENT_OFFICE_TOKEN;
   const cfg = {
     version: 1,
     host: DEFAULT_HOST,
     port: DEFAULT_PORT,
-    token: crypto.randomBytes(24).toString('hex'),
+    token:
+      typeof envToken === 'string' && /^[a-f0-9]{32,128}$/.test(envToken)
+        ? envToken
+        : crypto.randomBytes(24).toString('hex'),
   };
   fs.mkdirSync(dataDir(), { recursive: true });
   fs.writeFileSync(configPath(), JSON.stringify(cfg, null, 2) + '\n', { mode: 0o600 });

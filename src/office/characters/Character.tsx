@@ -55,6 +55,9 @@ interface CharMats {
 function createMats(color: string, look: Look): CharMats {
   const std = (c: string, rough = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0 });
   const shirt = std(color, 0.75);
+  // Soft "aura": the shirt glows very subtly while the agent is working.
+  shirt.emissive = new THREE.Color(color);
+  shirt.emissiveIntensity = 0;
   const pants = std(look.pants, 0.85);
   const skin = std(look.skin, 0.6);
   const hair = std(look.hairColor, 0.8);
@@ -514,6 +517,10 @@ export const Character = memo(function Character({ sim, agent, showLabels, shado
         mats.ringErr.opacity = 0.55 + (animate ? Math.sin(t * 5) * 0.35 : 0.3);
       }
     }
+
+    // ---- working aura -----------------------------------------------------------
+    mats.shirt.emissiveIntensity =
+      (s.state === 'working' ? (animate ? 0.16 + Math.sin(t * 2.5) * 0.1 : 0.14) : 0) * Math.max(0.25, fade);
 
     // ---- emblems ----------------------------------------------------------------
     const kind = badgeFor(s.state);

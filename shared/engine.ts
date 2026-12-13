@@ -732,6 +732,8 @@ function shortProvider(p: string): string {
       return 'cc';
     case 'demo':
       return 'demo';
+    case 'hermes':
+      return 'hr';
     default:
       return p.slice(0, 4);
   }
@@ -743,6 +745,8 @@ function defaultRole(p: string): string {
       return 'Claude Code';
     case 'demo':
       return 'Demo agent';
+    case 'hermes':
+      return 'Hermes Agent';
     default:
       return p;
   }

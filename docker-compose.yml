@@ -1,0 +1,27 @@
+services:
+  agent-office-3d:
+    build: .
+    image: agent-office-3d:hermes
+    container_name: agent-office-3d
+    restart: unless-stopped
+    environment:
+      # Public hostnames this office accepts (comma-separated).
+      OFFICE_ALLOWED_HOSTS: office.nexxoia.com
+      # Ingest token (hex, 32-128 chars). Set your own, e.g.:
+      #   AGENT_OFFICE_TOKEN: <hex>
+      # Optional Hermes gateway bridge (needs network reachability to the gateway):
+      #   HERMES_GATEWAY_URL: http://host.docker.internal:54650
+      #   HERMES_GATEWAY_TOKEN: <single-use or forwarded ticket setup>
+    ports:
+      - '4317'
+    labels:
+      # Dokploy / Traefik routing for office.nexxoia.com
+      - traefik.enable=true
+      - traefik.http.routers.agent-office-3d.rule=Host(`office.nexxoia.com`)
+      - traefik.http.routers.agent-office-3d.entrypoints=websecure
+      - traefik.http.routers.agent-office-3d.tls.certresolver=letsencrypt
+      - traefik.http.services.agent-office-3d.loadbalancer.server.port=4317
+      # Plain HTTP (Cloudflare "Flexible") also reaches the app.
+      - traefik.http.routers.agent-office-3d-http.rule=Host(`office.nexxoia.com`)
+      - traefik.http.routers.agent-office-3d-http.entrypoints=web
+      - traefik.http.routers.agent-office-3d-http.service=agent-office-3d

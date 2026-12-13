@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-pages
+dist-server
+coverage
+.git
+.env
+.agent-office
+.agent-office-test
+*.log
+.DS_Store

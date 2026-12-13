@@ -8,6 +8,7 @@ import { Screens } from './furniture/Screens.tsx';
 import { StaticFurniture } from './furniture/StaticFurniture.tsx';
 import { WallDecor } from './furniture/WallDecor.tsx';
 import { Windows } from './furniture/Windows.tsx';
+import { LightShafts } from './effects/LightShafts.tsx';
 import { Lights } from './Lights.tsx';
 import { BACKGROUND } from './materials.ts';
 import { useScene } from './runtime.ts';
@@ -24,6 +25,7 @@ export function Scene() {
       <StaticFurniture detail={config.detail} glow={config.glow} />
       <Floor onEmptyClick={deselect} />
       <Windows glow={config.glow} />
+      {config.detail && <LightShafts />}
       <WallDecor glow={config.glow} />
       <Screens glow={config.glow} />
       <ServerLeds glow={config.glow} />
@@ -31,7 +33,7 @@ export function Scene() {
       <Door />
       <PingPongBall />
       <Characters />
-      {config.postFx && <PostFX vignette={variant === 'app'} />}
+      {config.postFx && <PostFX vignette={variant === 'app'} dof={config.quality === 'high'} />}
     </>
   );
 }
