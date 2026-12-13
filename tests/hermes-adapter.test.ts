@@ -107,6 +107,21 @@ describe('field whitelisting and privacy', () => {
     const ev = one({ hermes_event: 'SessionStart', session_id: SID, session_title: 'x'.repeat(500) });
     expect(Array.from(ev.sessionTitle ?? '').length).toBeLessThanOrEqual(80);
   });
+  it('accepts short display name / role overrides (subagent forwarder)', () => {
+    const ev = one({ hermes_event: 'SessionStart', session_id: SID, agent_name: 'Berni', agent_role: 'subagent' });
+    expect(ev.agentName).toBe('Berni');
+    expect(ev.agentRole).toBe('subagent');
+  });
+  it('drops name / role overrides with an unsafe charset or length', () => {
+    const ev = one({
+      hermes_event: 'SessionStart',
+      session_id: SID,
+      agent_name: '<script>alert(1)</script>',
+      agent_role: 'x'.repeat(200),
+    });
+    expect(ev.agentName).toBeUndefined();
+    expect(ev.agentRole).toBeUndefined();
+  });
 });
 
 describe('bridge helpers', () => {

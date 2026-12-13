@@ -31,6 +31,8 @@ export const HERMES_EVENT_MAP: Readonly<Record<string, NormalizedEventKind>> = O
 const RE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const RE_TOOL = /^[A-Za-z0-9_.:-]{1,128}$/;
 const RE_CATEGORY = /^[a-z_]{1,40}$/;
+/** Short display label (agent name / role): letters, digits, spaces and a few safe punctuation marks. */
+const RE_NAME = /^[A-Za-z0-9 À-ÿ._-]{1,40}$/;
 const RE_NOTIFICATION = /^[a-z_]{1,64}$/;
 // eslint-disable-next-line no-control-regex
 const RE_UNSAFE_CHARS = /[\u0000-\u001f\u007f-\u009f\u202A-\u202E\u2066-\u2069]/g;
@@ -112,6 +114,14 @@ export function normalizeHermes(body: unknown, receivedAt: number): NormalizedEv
     if (title) ev.sessionTitle = title;
     const sessionSource = matching(p.source, RE_CATEGORY);
     if (sessionSource) ev.source = sessionSource;
+
+    // Display name / role overrides (used by the subagent forwarder, which
+    // announces delegate_task children as their own characters). Only short,
+    // charset-restricted labels are accepted — never free-form text.
+    const agentName = matching(p.agent_name, RE_NAME);
+    if (agentName) ev.agentName = agentName;
+    const agentRole = matching(p.agent_role, RE_NAME);
+    if (agentRole) ev.agentRole = agentRole;
 
     if (kind === 'tool.start' || kind === 'tool.end') {
       // A synthetic tool-use id equal to the tool token: lets the bridge end

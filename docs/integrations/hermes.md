@@ -117,3 +117,44 @@ hook mode — it never breaks.
 ```
 
 Everything else is dropped by the adapter.
+
+## Subagent visibility (delegate_task children)
+
+The gateway bridge only sees **gateway sessions**. Subagents spawned with
+`delegate_task` are not gateway sessions, so they never appear in the office.
+`scripts/subagents-forwarder.mjs` closes that gap: it runs next to the gateway
+(on the Mac) and watches the delegation live transcripts
+
+```
+~/.hermes/cache/delegation/live/<delegation>/manifest.json + task-N.log
+```
+
+polling every ~2.5 s, and announces **one office session per running task**:
+
+| Transcript signal | Office event |
+| --- | --- |
+| delegation dir + manifest `status: running` | `SessionStart` (agent name from `You are 'X'` in the goal / kickoff context, role `subagent`, session id `sa-<delegation>`) |
+| new `tool | -> name(args)` line | `ActivityEnd` (previous tool) + `Activity` with the new tool token |
+| manifest `status != running`, a `final | end status=…` line, the dir disappearing, or 15 min without log growth | `ActivityEnd` + `SessionEnd` |
+| silent for 3 min while still running | heartbeat `Activity` so the character does not decay into `unknown` |
+
+Run it (same style as the gateway forwarder, no extra dependencies):
+
+```bash
+node --experimental-transform-types scripts/subagents-forwarder.mjs \
+  https://office.nexxoia.com <ingest-token>
+```
+
+Restart: kill the process and run the same command again (or wrap it in a
+`while true; do … || true; sleep 2; done` loop). The forwarder re-announces any
+session the office lost after a restart (it diffs against `GET /api/state`).
+
+Privacy is identical to the gateway bridge: only the session id, the short
+agent name/role, the model, the source (`subagent`), the end reason and the
+**leading tool token** (e.g. `terminal`, `read_file`) leave the machine. Goals,
+prompts, transcript text and tool arguments are never forwarded — the adapter
+re-validates everything (`agent_name` / `agent_role` must match a short, safe
+charset, everything else is dropped).
+
+Env overrides: `HERMES_DELEGATION_DIR`, `HERMES_SUBAGENTS_POLL_MS`,
+`HERMES_SUBAGENTS_IDLE_END_MS`, `HERMES_SUBAGENTS_HEARTBEAT_MS`.
