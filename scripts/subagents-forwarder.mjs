@@ -360,8 +360,10 @@ async function poll() {
     }
 
     // Resync: which sessions does the office currently know about?
+    let resynced = false;
     if (now - lastResyncAt >= RESYNC_MS) {
       lastResyncAt = now;
+      resynced = true;
       try {
         const res = await fetch(`${OFFICE}/api/state`);
         if (res.ok) {
@@ -384,7 +386,9 @@ async function poll() {
     for (const [id, session] of sessions) {
       if (live.has(id)) {
         // The office lost it (restart): announce again instead of staying invisible.
-        if (session.announced && officeKnown !== null && !officeKnown.has(id)) {
+        // Only right after a fresh /api/state read, otherwise the snapshot taken
+        // before this session was announced would re-announce it on every poll.
+        if (resynced && session.announced && officeKnown !== null && !officeKnown.has(id)) {
           await announce(session);
           log(`session ${id} re-announced (office had lost it)`);
         }
