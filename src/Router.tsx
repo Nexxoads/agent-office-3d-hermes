@@ -27,6 +27,10 @@ export function parseHash(hash: string): Route {
     const forcedDemo = params.get('demo') === '1' || params.get('mode') === 'demo';
     return { name: 'office', mode: IS_PAGES_BUILD || forcedDemo ? 'demo' : 'live', anchor: null };
   }
+  // Default (no hash) is the office; the landing page stays reachable at #/landing.
+  if (h === '' || h === '/') {
+    return { name: 'office', mode: IS_PAGES_BUILD ? 'demo' : 'live', anchor: null };
+  }
   const anchor = h.replace(/^\//, '');
   return { name: 'landing', mode: 'demo', anchor: anchor || null };
 }
