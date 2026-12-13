@@ -33,7 +33,7 @@ export function Scene() {
       <Door />
       <PingPongBall />
       <Characters />
-      {config.postFx && <PostFX vignette={variant === 'app'} dof={config.quality === 'high'} />}
+      {config.postFx && <PostFX vignette={variant === 'app'} dof={false} />}
     </>
   );
 }

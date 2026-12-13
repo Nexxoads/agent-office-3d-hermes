@@ -23,11 +23,11 @@ export interface QualityConfig {
 export function qualityConfig(q: Quality): QualityConfig {
   switch (q) {
     case 'low':
-      return { quality: q, shadows: false, shadowMapSize: 512, postFx: false, detail: false, dpr: [1, 1], glow: 1, pointLights: false };
+      return { quality: q, shadows: true, shadowMapSize: 1024, postFx: false, detail: true, dpr: [1, 1.5], glow: 1, pointLights: false };
     case 'medium':
-      return { quality: q, shadows: true, shadowMapSize: 1024, postFx: false, detail: true, dpr: [1, 1.5], glow: 1, pointLights: true };
+      return { quality: q, shadows: true, shadowMapSize: 2048, postFx: true, detail: true, dpr: [1.25, 2], glow: 2, pointLights: true };
     default:
-      return { quality: 'high', shadows: true, shadowMapSize: 2048, postFx: true, detail: true, dpr: [1, 2], glow: 2.4, pointLights: true };
+      return { quality: 'high', shadows: true, shadowMapSize: 4096, postFx: true, detail: true, dpr: [1.5, 2.5], glow: 2.4, pointLights: true };
   }
 }
 

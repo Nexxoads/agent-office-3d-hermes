@@ -106,7 +106,9 @@ function detectLocale(): Locale {
 function defaultQuality(): Quality {
   try {
     const coarse = window.matchMedia?.('(pointer: coarse)').matches;
-    return coarse ? 'low' : 'high';
+    // Mobile devices are powerful enough for the medium tier now (shadows +
+    // postFx + dpr up to 2); crispness matters more than battery here.
+    return coarse ? 'medium' : 'high';
   } catch {
     return 'medium';
   }
@@ -143,7 +145,9 @@ export function sanitizeSettings(raw: unknown, base: Settings): Settings {
   const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);
   const speed = typeof r.animationSpeed === 'number' && Number.isFinite(r.animationSpeed) ? Math.min(2, Math.max(0.5, r.animationSpeed)) : base.animationSpeed;
   return {
-    quality: QUALITIES.includes(r.quality as Quality) ? (r.quality as Quality) : base.quality,
+    // Migration: the old 'low' tier (no shadows/postFx) looked blurry on phones —
+    // upgrade stored 'low' settings once so existing users get the crisper tier.
+    quality: r.quality === 'low' ? 'medium' : QUALITIES.includes(r.quality as Quality) ? (r.quality as Quality) : base.quality,
     animations: bool(r.animations, base.animations),
     animationSpeed: speed,
     showLabels: bool(r.showLabels, base.showLabels),
