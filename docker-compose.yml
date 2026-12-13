@@ -7,11 +7,11 @@ services:
     environment:
       # Public hostnames this office accepts (comma-separated).
       OFFICE_ALLOWED_HOSTS: office.nexxoia.com
-      # Ingest token (hex, 32-128 chars). Set your own, e.g.:
-      #   AGENT_OFFICE_TOKEN: <hex>
-      # Optional Hermes gateway bridge (needs network reachability to the gateway):
-      #   HERMES_GATEWAY_URL: http://host.docker.internal:54650
-      #   HERMES_GATEWAY_TOKEN: <single-use or forwarded ticket setup>
+      # Passed from the Dokploy env (.env): pin the ingest token.
+      AGENT_OFFICE_TOKEN: ${AGENT_OFFICE_TOKEN:-}
+      # Optional Hermes gateway bridge (needs network reachability to the gateway).
+      HERMES_GATEWAY_URL: ${HERMES_GATEWAY_URL:-}
+      HERMES_GATEWAY_TOKEN: ${HERMES_GATEWAY_TOKEN:-}
     ports:
       - '4317'
     networks:
