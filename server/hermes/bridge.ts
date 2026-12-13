@@ -88,6 +88,12 @@ export function sessionToPayload(
   extra: Record<string, unknown> = {},
 ): Record<string, unknown> {
   const payload: Record<string, unknown> = { hermes_event: event, session_id: row.id };
+  // Map the gateway source to a human-readable agent name for the office.
+  // Subagent forwarders set their own agent_name; this only covers the main gateway sessions.
+  if (row.source) {
+    const names: Record<string, string> = { telegram: 'Hermes Agent', tui: 'Terminal', cron: 'Cron' };
+    payload.agent_name = row.source in names ? names[row.source] : row.source;
+  }
   if (row.title) payload.session_title = row.title;
   if (row.model) payload.model = row.model;
   if (row.cwd) payload.cwd = row.cwd;

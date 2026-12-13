@@ -129,6 +129,12 @@ let officeKnown = null;
 let lastResyncAt = 0;
 let polling = false;
 let stopped = false;
+/** Monotonic poll counter: a session announced during poll N must not be
+ *  re-announced by the resync snapshot taken at the start of that same poll. */
+let pollSeq = 0;
+
+/** Hard timeout so one hanging request can never freeze the poll loop. */
+const FETCH_TIMEOUT_MS = 8000;
 
 async function post(payload) {
   try {
@@ -140,6 +146,7 @@ async function post(payload) {
         authorization: `Bearer ${TOKEN}`,
       },
       body: JSON.stringify({ v: 1, source: 'hook', ts: Date.now(), payload }),
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (!res.ok) log(`office rejected an event (${res.status})`);
     return res.ok;
@@ -165,6 +172,7 @@ async function announce(session) {
   await post(basePayload(session, 'SessionStart'));
   if (session.tool) await post(basePayload(session, 'Activity', { tool_name: session.tool }));
   session.announced = true;
+  session.announcedPoll = pollSeq;
   session.lastPostAt = Date.now();
 }
 
@@ -174,6 +182,7 @@ async function setTool(session, tool) {
   session.tool = tool;
   if (tool) await post(basePayload(session, 'Activity', { tool_name: tool }));
   session.lastPostAt = Date.now();
+  log(`session ${session.sessionId} tool → ${tool}`);
 }
 
 async function endSession(session, reason) {
@@ -296,6 +305,7 @@ async function scanDir(dir, name, now, live) {
         lastGrowthAt: now,
         lastPostAt: 0,
         announced: false,
+        announcedPoll: -1,
         ended: false,
       };
       sessions.set(sessionId, session);
@@ -348,6 +358,7 @@ async function scanDir(dir, name, now, live) {
 async function poll() {
   if (polling || stopped) return;
   polling = true;
+  pollSeq += 1;
   try {
     const now = Date.now();
     let dirs = [];
@@ -365,7 +376,7 @@ async function poll() {
       lastResyncAt = now;
       resynced = true;
       try {
-        const res = await fetch(`${OFFICE}/api/state`);
+        const res = await fetch(`${OFFICE}/api/state`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
         if (res.ok) {
           const snap = await res.json();
           officeKnown = Array.isArray(snap?.agents)
@@ -388,7 +399,13 @@ async function poll() {
         // The office lost it (restart): announce again instead of staying invisible.
         // Only right after a fresh /api/state read, otherwise the snapshot taken
         // before this session was announced would re-announce it on every poll.
-        if (resynced && session.announced && officeKnown !== null && !officeKnown.has(id)) {
+        if (
+          resynced &&
+          session.announced &&
+          session.announcedPoll < pollSeq &&
+          officeKnown !== null &&
+          !officeKnown.has(id)
+        ) {
           await announce(session);
           log(`session ${id} re-announced (office had lost it)`);
         }
