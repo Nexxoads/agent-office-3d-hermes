@@ -39,6 +39,12 @@ const DEFAULT_POLL_MS = 4000;
 const MAX_SESSIONS = 100;
 /** Only sessions active in the last N ms appear as characters. */
 const ACTIVE_WINDOW_MS = 6 * 60 * 60 * 1000;
+/**
+ * How often the office state is read to re-announce sessions it does not know
+ * (e.g. after the office service restarted): without this, a restart would leave
+ * already-seen sessions invisible until their current tool changes.
+ */
+const RESYNC_MS = 15_000;
 
 interface BridgeOptions {
   gatewayUrl: string;
@@ -170,6 +176,8 @@ export function startHermesBridge(opts: BridgeOptions): HermesBridge {
   const pollMs = Math.max(2000, opts.pollMs ?? DEFAULT_POLL_MS);
   const log = opts.log ?? (() => {});
   const seen = new Map<string, SeenSession>();
+  let lastResyncAt = 0;
+  let officeKnown: Set<string> | null = null;
   const minter = opts.staticToken ? null : new TicketMinter(opts.ticketsCmd ?? 'hermes gateway tickets --serve', log);
   let stopped = false;
   let timer: ReturnType<typeof setInterval> | null = null;
@@ -207,6 +215,23 @@ export function startHermesBridge(opts: BridgeOptions): HermesBridge {
       const data = (await res.json()) as { sessions?: unknown };
       if (!Array.isArray(data.sessions)) return;
       const now = Date.now();
+
+      // Resync: which sessions does the office currently know about?
+      if (now - lastResyncAt >= RESYNC_MS) {
+        lastResyncAt = now;
+        try {
+          const stateRes = await fetch(`${opts.officeUrl.replace(/\/$/, '')}/api/state`);
+          if (stateRes.ok) {
+            const snap = (await stateRes.json()) as { agents?: unknown };
+            const ids = Array.isArray(snap.agents)
+              ? snap.agents.map((a) => (a as { sessionId?: unknown })?.sessionId).filter((id): id is string => typeof id === 'string')
+              : [];
+            officeKnown = new Set(ids);
+          }
+        } catch {
+          // keep the previous knowledge; never re-announce blindly
+        }
+      }
       const live = new Set<string>();
       for (const raw of data.sessions) {
         if (stopped) return;
@@ -219,7 +244,9 @@ export function startHermesBridge(opts: BridgeOptions): HermesBridge {
         live.add(row.id);
         const prev = seen.get(row.id);
         const token = activityToolToken(row.last_activity_description);
-        if (!prev) {
+        // A session the office lost (restart) must be announced again, otherwise it stays invisible.
+        const lostByOffice = officeKnown !== null && !officeKnown.has(row.id);
+        if (!prev || lostByOffice) {
           await post(sessionToPayload(row, 'SessionStart'));
           if (token) await post(sessionToPayload(row, 'Activity', { tool_name: token }));
           seen.set(row.id, { toolToken: token ?? '', active });
